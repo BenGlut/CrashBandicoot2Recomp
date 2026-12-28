@@ -33,9 +33,9 @@ for _ in range(120):
     try: call('frame'); break
     except (OSError, ValueError): time.sleep(0.5)
 else: sys.exit('FAILED: the debug server never answered')
+CARDS = (os.environ.get('CARD') or f'{W}/saves-test/card1.mcd').split(':')   # a kit keeps its card elsewhere, in one of two places
 def saved():
-    try: return SAVE in open(f'{W}/saves-test/card1.mcd', 'rb').read(0x2000)
-    except OSError: return False
+    return any(os.path.isfile(c) and SAVE in open(c, 'rb').read(0x2000) for c in CARDS)
 if GOAL == 'load' and not saved(): sys.exit('FAILED: no save of this disc on the card')
 if GOAL == 'save' and saved(): sys.exit('FAILED: the card already holds a save of this disc: this test starts without one')
 turbo(1); limit = time.time() + 300

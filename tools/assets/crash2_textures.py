@@ -113,13 +113,15 @@ def textures(disc, progress=lambda done, total: None):
             if depth > 1: continue                          # direct colour: not a paletted texture
             ppw = 4 if depth == 0 else 2; size = 16 if depth == 0 else 256
             uv = [(a & 255, a >> 8 & 255), (b & 255, b >> 8 & 255), (c & 255, c >> 8 & 255), (c >> 16 & 255, c >> 24)]
-            if uv[3] == (0, 0) and min(u for u, v in uv[:3]) > 1: uv = uv[:3]
-            left = min(u for u, v in uv) // ppw * ppw; right = (max(u for u, v in uv) // ppw + 1) * ppw
-            top = min(v for u, v in uv); bottom = max(v for u, v in uv) + 1
-            X = (mode & 3) * 64 * ppw + left; W = right - left; H = bottom - top
             cx, cy = (clut & 63) * 16, clut >> 6
-            if X + W > 256 * ppw or bottom > 128 or cy > 127 or cx + size > 256 or W < 4 or H < 2: continue
-            groups.setdefault((page, depth, mode & 0x60 != 0x60, cy, cx), set()).add((X, top, W, H))
+            if cy > 127 or cx + size > 256: continue
+            # a triangle's description ends with two bytes that mean nothing: both the three corners and the four are cut
+            for corners in (uv[:3], uv[:3] if uv[3] == (0, 0) and min(u for u, v in uv[:3]) > 1 else uv):
+                left = min(u for u, v in corners) // ppw * ppw; right = (max(u for u, v in corners) // ppw + 1) * ppw
+                top = min(v for u, v in corners); bottom = max(v for u, v in corners) + 1
+                X = (mode & 3) * 64 * ppw + left; W = right - left; H = bottom - top
+                if X + W > 256 * ppw or bottom > 128 or W < 4 or H < 2: continue
+                groups.setdefault((page, depth, mode & 0x60 != 0x60, cy, cx), set()).add((X, top, W, H))
     for (page, depth, semi, cy, cx), rects in groups.items():
         ppw = 4 if depth == 0 else 2; size = 16 if depth == 0 else 256; m = words[page]
         for X, top, W, H in whole(rects):

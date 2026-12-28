@@ -75,8 +75,29 @@ LOAD GAME. Tried on both programs (below). The American program writes `BASCUS-9
 
 Master Recomp's scan of the three discs found only random hits in level data. To be looked at again in memory once the game runs.
 
+Seen (2026-12-28, `tools/run/cdcmds.py` on the diagnostic build, title, New Game, warp room, levels 1E, 0F, 17): no GetlocP (0x11) and no
+GetlocL (0x10) command among the drive commands: no LibCrypt test runs there.
+
 - Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
 - When one loads below 0x8005F800, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
+
+## Level request (seen, 2026-12-28)
+
+Writing a level id to 0x8005F688 (US 0x8005F3F0) makes the game load it; -1 = none (the game writes it at 0x80038060). Used by the test
+scripts (`tools/run/coverage.py`, `soak.py`, `film.py`), never by a player. Turtle Woods = 0x1E, warp room = 0x02, title = 0x3C, intro = 0x1C.
+
+## HD textures (measured, 2026-12-28, engine cd28d4b4, Mac mini SKYNET)
+
+Common tool `tools/assets/dualpass.py` (hdtool 0e82db64), one picture a texture: 12524 pictures (12525 for the American disc), both passes (the second on the Apple M6),
+170 s in all. Share of the textured draws replaced: start and title 221469 of 231274 (95.8 %), New Game scene 394433 of 394609, warp room
+214599 of 214599; 27 levels at their entrance 97.0 to 100 %.
+Missed at first, found by dumping what the start draws: the triangles (their description ends with two bytes that mean nothing; the reader now
+cuts the three corners as well as the four). Still partly original: two text strips of the start screens (272x16 and 232x16).
+
+## Kit (2026-12-28)
+
+macOS kit of 6137684 built by `shared/mac_kit.sh` on SKYNET: SHA-256 da0ae2f3…43fce4, audit passed. Tests of the kit: `tools/run/kit.sh`
+(set-up from the zip by clicks, save, HD, load; 30-minute run with `soak.py`), film with `tools/run/film.py`.
 
 ## Commands
 
