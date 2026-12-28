@@ -9,6 +9,7 @@ source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; rm -rf logs/sho
 export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1 PSX_INTERNAL_RESOLUTION="${IR:-native}" PSX_AA_MODE=off
 [ -n "${IR:-}" ] || export PSX_SUPERSAMPLE=1.0      # IR=4x: four times the console's resolution (films, pictures)
 export PSX_PORT="${PSX_PORT:-4474}"      # dbg.py asks the same port; another one lets two runs share a machine
+# MEMCARDS: another folder of memory cards, for a kit's own save (route.py is told with CARD)
 listening() { lsof -nP -iTCP:$PSX_PORT -sTCP:LISTEN >/dev/null 2>&1; }
 # a run before this one can leave the port held a moment (a compile started by the game holds it): wait two minutes at most
 for _ in $(seq 60); do listening || break; sleep 2; done
@@ -16,7 +17,7 @@ listening && { echo "FAILED: port $PSX_PORT is in use"; exit 1; }
 G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
-  ( cd "$DIR" && exec ./$EXE --no-launcher "$1" --game $CFG --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port $PSX_PORT ) > logs/game.log 2>&1 &
+  ( cd "$DIR" && exec ./$EXE --no-launcher "$1" --game $CFG --disc "$W/$CUE" --memcard-dir "${MEMCARDS:-$W/saves-test}" --debug-port $PSX_PORT ) > logs/game.log 2>&1 &
   G=$!
   for _ in $(seq 120); do listening && return 0; kill -0 $G 2>/dev/null || return 1; sleep 0.5; done
   return 1

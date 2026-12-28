@@ -2,6 +2,7 @@
 # kit.sh first <kit.zip> <new folder>   the macOS kit as a new player gets it, by clicks in its windows: unzip, open, "Generate & rebuild",
 #                                       "Confirm BIOS and Disc", PLAY; New Game, the warp room, a save; quit; HD Textures on; open again, PLAY
 #                                       (the launcher makes the pack), load the save, Turtle Woods. No file of the kit is copied by hand.
+# kit.sh again <built kit folder>       only the second half of 'first': HD Textures on, open again, PLAY, load, Turtle Woods.
 # kit.sh soak <built kit folder> <min>  open it, PLAY, load that save and play at normal speed on the real sound device, the volume at 0.
 # The disc is given with --disc at the first opening: the system's file window cannot be scripted. Windows hidden (SHOW=1: shown). The setup's
 # clicks and the way they are sent are those of the Spyro project's kit.sh. The launcher's waits are pictures of its own window, which runs
@@ -25,7 +26,8 @@ open_kit() {                       # open_kit <name> <seconds to wait for the ga
   done
   echo "FAILED: $name: the game did not start"; grep -v audiodiag "$L/$name.log" | tail -25 | cut -c1-200; exit 1
 }
-play() { echo "wait:120;shot:$L/$1-1.png;click:969,820;wait:600;shot:$L/$1-2.png;wait:100000000"; }
+# The first start with a mod switched on prepares it in a window that takes the clicks: PLAY is clicked again and again until the game runs.
+play() { local s="wait:120;shot:$L/$1-1.png;click:969,820;wait:600;shot:$L/$1-2.png" i; for i in $(seq 26); do s="$s;wait:600;click:969,820"; done; echo "$s;wait:100000000"; }
 setup_script() { echo "wait:120;shot:$L/$1-1.png;click:374,783;wait:600;shot:$L/$1-2.png;click:483,759;wait:600;shot:$L/$1-3.png;click:969,820;wait:600;shot:$L/$1-4.png;wait:100000000"; }
 own_port() {                        # the setup starts the game again without our arguments, on the engine's own port: the copy's game.toml names ours
   "$PY" - "$K/game.toml" <<'PY'
@@ -50,6 +52,10 @@ first)
   CARD="$K/saves/card1.mcd:$K/build-release/saves/card1.mcd" route save tools/run/route.py save; stop; sleep 3
   saved || { echo "FAILED: no save on the card"; exit 1; }
   echo "the save is in ${C#$K/}"
+  "$0" again "$K" || exit 1
+  echo "KIT FIRST OK" ;;
+again)
+  K="$2"; saved || { echo "FAILED: this kit holds no save: run 'first' before"; exit 1; }
   M="$K/build-release/mods"; [ -d "$M" ] || { echo "FAILED: no $M"; exit 1; }
   [ -f "$M/state.toml" ] && { echo "the setup left a state.toml:"; cat "$M/state.toml"; }
   printf 'format_version = 2\n\n[[package]]\nid = "crash2.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "crash2.hd-textures"\nid = "hd-textures"\nenabled = true\n' > "$M/state.toml"
@@ -57,7 +63,7 @@ first)
   CARD="$C" route load tools/run/route.py load
   "$PY" -c 'import sys; sys.path.insert(0, "tools/run"); from dbg import call; h = call("hd_textures"); print("HD:", {k: v for k, v in h.items() if isinstance(v, (bool, int))}); sys.exit(0 if h.get("applied_draws") else "FAILED: the HD pack replaced nothing")' || exit 1
   stop; cat "$(find "$K" -name status.txt -path '*dualpass*' | head -1)"
-  echo "KIT FIRST OK" ;;
+  echo "KIT AGAIN OK" ;;
 soak)
   K="$2"; MIN="$3"; saved || { echo "FAILED: this kit holds no save: run 'first' before"; exit 1; }
   for f in "$K/build-release/settings.toml" "$K/settings.toml"; do [ -f "$f" ] || [ "$f" = "$K/build-release/settings.toml" ] || continue; "$PY" - "$f" <<'PY'
@@ -72,5 +78,5 @@ PY
   open_kit soak 300 "$(play soak)"
   CARD="$C" TAIL=80 route soak tools/run/soak.py "$MIN"; stop
   echo "underrun lines in the game log: $(grep -ci 'underrun BEGIN' "$L/soak.log")"; echo "KIT SOAK OK" ;;
-*) sed -n 2,8p "$0"; exit 2 ;;
+*) sed -n 2,11p "$0"; exit 2 ;;
 esac

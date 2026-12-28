@@ -85,12 +85,16 @@ GetlocL (0x10) command among the drive commands: no LibCrypt test runs there.
 
 Writing a level id to 0x8005F688 (US 0x8005F3F0) makes the game load it; -1 = none (the game writes it at 0x80038060). Used by the test
 scripts (`tools/run/coverage.py`, `soak.py`, `film.py`), never by a player. Turtle Woods = 0x1E, warp room = 0x02, title = 0x3C, intro = 0x1C.
+On the disc (`S0`..`S3`, one NSF each): 02 03 06-0A 0C-13 15-29 2D-30 3B 3C. Asking for one that is not there (0x14) leaves a black, silent
+game whose pictures stop: a fault of the test, not of the game.
 
 ## HD textures (measured, 2026-12-28, engine cd28d4b4, Mac mini SKYNET)
 
 Common tool `tools/assets/dualpass.py` (hdtool 0e82db64), one picture a texture: 12524 pictures (12525 for the American disc), both passes (the second on the Apple M6),
 170 s in all. Share of the textured draws replaced: start and title 221469 of 231274 (95.8 %), New Game scene 394433 of 394609, warp room
 214599 of 214599; 27 levels at their entrance 97.0 to 100 %.
+With the kit of e18c16d: start 99.2 %, menus of the five languages 100 %, warp room and levels 03, 06, 09, 1E 99.9 to 100 %
+(`docs/hd-coverage.json`, applied draws).
 Missed at first, found by dumping what the start draws: the triangles (their description ends with two bytes that mean nothing; the reader now
 cuts the three corners as well as the four). Still partly original: two text strips of the start screens (272x16 and 232x16).
 

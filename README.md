@@ -58,6 +58,10 @@ press **Play**. It is made once.
 The first pass cleans up and rounds the outlines, the second is an AI (Real-ESRGAN, about 50 MB downloaded once). It needs the OpenGL
 renderer and, for the second pass, a graphics card with Vulkan or Metal; without one you get the first pass alone.
 
+Counted in the running game on a Mac: of the textured draws, 99 to 100 % are replaced at the start, in the title menu of the five
+languages, in the warp room and at the entrance of the levels measured ([the counts](docs/hd-coverage.json)). Under 1 % of the start
+screens, two strips of text, stays as on the disc.
+
 ## Play in four steps
 
 ### 1. Download the game for your system

@@ -1,0 +1,69 @@
+{
+ "version": "0.1.0",
+ "where": "the 0.1.0 macOS kit (e18c16d) set up from its zip, the pack its own launcher made, Mac mini (M6), OpenGL; levels at their entrance",
+ "scenes": {
+  "start and title": [
+   229835,
+   231595
+  ],
+  "menus en": [
+   48150,
+   48150
+  ],
+  "menus es": [
+   49350,
+   49350
+  ],
+  "menus fr": [
+   52350,
+   52350
+  ],
+  "menus de": [
+   49350,
+   49350
+  ],
+  "menus it": [
+   50850,
+   50850
+  ],
+  "new game scene": [
+   396439,
+   396503
+  ],
+  "warp room": [
+   214953,
+   214953
+  ],
+  "level 03": [
+   204518,
+   204735
+  ],
+  "level 06": [
+   130323,
+   130516
+  ],
+  "level 09": [
+   175598,
+   175614
+  ],
+  "level 1E": [
+   276160,
+   276172
+  ]
+ },
+ "counter": "applied_draws",
+ "files": {
+  "looked_at": 86,
+  "with_pictures": 42,
+  "read_by_the_tool": 42
+ },
+ "left_out": [
+  "two wide text strips of the start screens (272x16 and 232x16) are only partly described by the level files: under 1 % of the draws there stays original"
+ ],
+ "passes": {
+  "both": 12524,
+  "first_only": 0,
+  "original": 0,
+  "why": "from the pack's own status file: 12524 HD pictures, pass 1 and pass 2 (AI) on Apple M6"
+ }
+}
