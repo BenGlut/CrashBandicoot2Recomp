@@ -114,8 +114,10 @@ on); two replays of the same level (standing, then pressing buttons; pressing fr
 room, so it was not reproduced.
 Film (`tools/run/film.py`, `hero/main`, never in git): Turtle Woods, 1500 pictures, 30.16 s of sound, 4x, HD textures, 0 unknown dispatches.
 The game makes 49.75 pictures a second (progressive PAL): encode at 199/4. The first move lists fell into the hole about 20 s in.
-Windows and Linux kits: not built yet (no GitHub build for a private repository this month, rule C79); they come from "Setup kit" once the
-repository is public, and are checked there before the release.
+0.1.0 is public with three kits. The Linux kit installed and played to Turtle Woods on a fresh Ubuntu 24.04 (software rendering, 15 minutes).
+The two pieces that ran interpreted there (0x800D4B6C, 0x800EDCD0, "1 unsupported") are pieces of the level scripts' code. Seen on the
+macOS captures of the same kind (0x80146654, 0x8016CA54): a `jalr s5, ra` is followed by script bytecode and the compiler reads that data
+as instructions (words like 4DE25800, 46404281). The Linux bytes themselves were not kept. Nothing is lost: the interpreter runs them.
 The first start with HD Textures switched on prepares them in the launcher (about 2 minutes on this Mac), then PLAY starts the game.
 
 ## Commands
