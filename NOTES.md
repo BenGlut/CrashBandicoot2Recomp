@@ -29,7 +29,12 @@
 ## Languages (read)
 
 English, French, German, Spanish, Italian: all on one disc, chosen in the title menu ("LANGUAGE: ..."), as in Crash 3. The menu texts are in
-`S3/S000003C.NSF`; save and pause texts are in the other level files. Not seen in a running game.
+`S3/S000003C.NSF`; save and pause texts are in the other level files.
+
+Seen (2026-12-28, Mac mini SKYNET, `route.py lang 1` to `4`): for Spanish, French, German and Italian, the title menu, then New Game, Cortex's
+scene, the intro level and its pause menu in that language; sound audible, no underrun, 0 unknown calls. Spanish also shows on Load Game.
+The voices were not listened to. A loaded save brings back the language it was made with. Level 0x1C is already the number during Cortex's
+scene; the intro level comes about 3000 VBlanks later.
 
 ## Saves (read)
 

@@ -43,7 +43,8 @@ if GOAL == 'lang':
     while lid() != INTRO:
         if time.time() > limit: fail('the intro level never came')
         time.sleep(0.2)
-    frames(900); turbo(0); frames(200); shot('level'); said('intro level'); press('start', 8, 120); shot('pause')
+    for k in range(1, 5): frames(900); shot(f'scene{k}')      # 0x1C is there from Cortex's scene on; the level comes about 3000 frames later
+    turbo(0); frames(300); shot('level'); said('intro level'); press('start', 8, 250); shot('pause'); frames(50)
     if call('dispatch_stats').get('miss_total') != 0: fail('code was called that nobody translated')
     print(f'ROUTE OK: lang {N}'); sys.exit(0)
 press('down', 6)
