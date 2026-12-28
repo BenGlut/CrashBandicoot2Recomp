@@ -97,6 +97,7 @@ starvation_dump.jsonl
 /logs/
 /remote/
 /saves-test/
+/hero/
 *.sbi
 /generated-disc2/
 /disc2

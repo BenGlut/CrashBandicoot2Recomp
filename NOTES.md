@@ -107,6 +107,9 @@ Measured on this kit, set up from its zip, Mac mini SKYNET:
 - set-up, save, second start with HD Textures, load, Turtle Woods: passed; 0 sound gaps, 0 unknown code;
 - 30.0 minutes in 16 levels (changed every 2 minutes, random moves): 49.70 VBlanks a second in the slowest half minute, 0 sound gaps,
   0 unknown dispatches, 1053 MB at the end.
+- music of the title menu against the disc's own notes, played again by a second small model of the sound chip (`tools/run/loudness.py` in
+  `build-measure`, then `loudness_check.py`, from the Crash Bash port): 177 notes, model -15.2 dB, the game's 24 voices -15.4 dB, 0.2 dB apart.
+Level 0x29 is the ending and the credits, not a level to walk in.
 The first start with HD Textures switched on prepares them in the launcher (about 2 minutes on this Mac), then PLAY starts the game.
 
 ## Commands
