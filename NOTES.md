@@ -105,11 +105,17 @@ macOS kit of e18c16d built by `shared/mac_kit.sh` on SKYNET: SHA-256 3f0c6d61…
 
 Measured on this kit, set up from its zip, Mac mini SKYNET:
 - set-up, save, second start with HD Textures, load, Turtle Woods: passed; 0 sound gaps, 0 unknown code;
-- 30.0 minutes in 16 levels (changed every 2 minutes, random moves): 49.70 VBlanks a second in the slowest half minute, 0 sound gaps,
+- 30.0 minutes in 15 levels and the warp room (a new level every 2 minutes, random moves): 49.70 VBlanks a second in the slowest half minute, 0 sound gaps,
   0 unknown dispatches, 1053 MB at the end.
 - music of the title menu against the disc's own notes, played again by a second small model of the sound chip (`tools/run/loudness.py` in
   `build-measure`, then `loudness_check.py`, from the Crash Bash port): 177 notes, model -15.2 dB, the game's 24 voices -15.4 dB, 0.2 dB apart.
-Level 0x29 is the ending and the credits, not a level to walk in.
+Level 0x29 is the ending and the credits, not a level to walk in. In the long run its last minute was silent (no sound gap, pictures going
+on); two replays of the same level (standing, then pressing buttons; pressing from the start) had sound to its end and went back to the warp
+room, so it was not reproduced.
+Film (`tools/run/film.py`, `hero/main`, never in git): Turtle Woods, 1500 pictures, 30.16 s of sound, 4x, HD textures, 0 unknown dispatches.
+The game makes 49.75 pictures a second (progressive PAL): encode at 199/4. The first move lists fell into the hole about 20 s in.
+Windows and Linux kits: not built yet (no GitHub build for a private repository this month, rule C79); they come from "Setup kit" once the
+repository is public, and are checked there before the release.
 The first start with HD Textures switched on prepares them in the launcher (about 2 minutes on this Mac), then PLAY starts the game.
 
 ## Commands

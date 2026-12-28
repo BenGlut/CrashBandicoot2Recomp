@@ -15,11 +15,15 @@ B = dict(start=0x8, up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000, squ
 DEFAULT = ('50 -,90 up,16 up+square,60 up,30 up+cross,50 up,16 up+square,40 up,30 left,16 square,30 right,60 up,30 up+cross,24 up+cross,40 up,'
            '16 up+square,70 up,30 up+cross,60 up,16 square,40 up,20 right,30 up+cross,60 up,20 left,16 up+square,80 up,30 up+cross,70 up,16 up+square,'
            '90 up,30 up+cross,60 up,16 square,40 up,20 circle,60 up')
-START, END = DEFAULT.split('20 left,16 up+square,80 up,30 up+cross,')      # Turtle Woods: a hole about 20 s in
-JUMPS = ('20 left,16 up+square,16 up,30 up+cross,64 up,', '20 left,16 up+square,30 up+cross,80 up,', '20 left,16 up+square,30 up,30 up+cross,50 up,',
-         '20 left,16 up+square,8 up,30 up+cross,72 up,', '20 right,16 up+square,80 up,30 up+cross,', '40 right,76 up,30 up+cross,')
+START = DEFAULT.split('20 left,16 up+square,80 up,30 up+cross,')[0]      # Turtle Woods: a hole about 20 s in
+JUMPS = ('20 right,16 up+square,80 up,30 up+cross,', '40 right,76 up,30 up+cross,')      # both pass it
+ENDS = ('70 up,16 up+square,60 up,30 up+cross,30 up+cross,60 up,30 up+cross,90 up', '70 up,16 up+square,40 up,16 square,40 up,30 up+cross,60 up,30 up+cross,90 up',
+        '70 up,16 up+square,30 right,60 up,30 up+cross,60 up,16 square,120 up', '70 up,16 up+square,30 left,60 up,30 up+cross,60 up,16 square,120 up',
+        '40 up,16 square,30 up,30 up+cross,40 up,30 up+cross,40 up,16 square,30 up,30 up+cross,90 up', '30 up,30 up+cross,60 up,16 square,30 up,30 up+cross,60 up,16 square,120 up',
+        '70 up,16 up+square,40 -,16 square,30 left,30 right,16 square,40 -,30 cross,40 -,16 square,30 left,30 right,30 cross,16 square,60 -',
+        '40 up,16 square,40 -,30 cross,30 left,16 square,30 right,30 cross,40 -,16 square,30 down,30 up,30 cross,16 square,40 -,30 cross,60 -')
 TRIES = [[(m.split()[1], int(m.split()[0])) for m in t.split(',')]
-         for t in (os.environ.get('MOVES') or '|'.join(START + j + END for j in JUMPS)).split('|')]
+         for t in (os.environ.get('MOVES') or '|'.join(START + j + e for e in ENDS for j in JUMPS)).split('|')]
 def bits(keys): return 0xFFFF ^ sum(B[k] for k in keys.split('+') if k != '-')
 def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL), len=4)['hex']), 'little')
 def ask(want):
@@ -50,12 +54,12 @@ def state(op):
         if time.time() > end: sys.exit(f'FAILED: state {op} never happened')
         time.sleep(0.02)
     if not call('savestate_status').get('last_ok'): sys.exit(f'FAILED: state {op} failed')
-def cut(moves):
+def cut(moves, need=NEED):
     runs = []; total = 0
     for keys, n in moves:
-        n = min(n, NEED - total); total += n
+        n = min(n, need - total); total += n
         if n: runs.append((keys, n))
-    if total < NEED: runs.append(('-', NEED - total))
+    if total < need: runs.append(('-', need - total))
     return runs
 def squeeze(path):
     """The picture is written uncompressed (6 MB at 4x): the same file, compressed."""
@@ -89,7 +93,7 @@ def play(mode, name='look'):
 state('save'); state('load'); step(100)                        # the first load of a run does not always replay the same
 good = []
 for i, moves in enumerate(TRIES):
-    runs = cut(moves); seen, _, _, dark = play('look', f'try{i}-'); print(f'try {i}: {dark} black pictures', flush=True)
+    runs = cut(moves, NEED + 100); seen, _, _, dark = play('look', f'try{i}-'); print(f'try {i}: {dark} black pictures', flush=True)
     if not dark: good.append(i)
     if not dark and not LOOK: break
 if not good: sys.exit('FAILED: every list of moves ends in a black picture')
