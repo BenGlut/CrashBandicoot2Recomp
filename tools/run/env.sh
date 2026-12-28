@@ -7,3 +7,10 @@ for p in python3 python3.14 python3.13 python3.12 python3.11; do p="$(command -v
 [ -n "$PY" ] || { echo "Python 3.11 or newer is missing"; exit 1; }
 ln -s "$PY" work/bin/python3; export PATH="$W/work/bin:$PATH" Python3_ROOT_DIR="$("$PY" -c 'import sys; print(sys.base_prefix)')"
 export CMAKE_BUILD_PARALLEL_LEVEL="${CMAKE_BUILD_PARALLEL_LEVEL:-4}"
+# DISC=1 (default): the European edition. DISC=2: the American one. Each has its program, its config and its build target (CMakeLists.txt).
+export DISC="${DISC:-1}"
+case "$DISC" in
+  1) CFG=game.toml; EXE=Crash_Bandicoot_2; TARGET=psx-runtime; GEN=generated; CUE="$(ls ISO/*.cue | head -1)" ;;
+  2) CFG=Crash_Bandicoot_2_USA.game.toml; EXE=Crash_Bandicoot_2_USA; TARGET=psx-runtime-usa; GEN=generated-disc2; CUE="$(ls ISO/USA/*.cue | head -1)" ;;
+  *) echo "no disc $DISC in tools/run/env.sh" >&2; exit 2 ;;
+esac

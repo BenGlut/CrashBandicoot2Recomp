@@ -11,10 +11,10 @@ listening() { lsof -nP -iTCP:4474 -sTCP:LISTEN >/dev/null 2>&1; }
 # a run before this one can leave the port held a moment (a compile started by the game holds it): wait two minutes at most
 for _ in $(seq 60); do listening || break; sleep 2; done
 listening && { echo "FAILED: port 4474 is in use"; exit 1; }
-CUE="$(ls ISO/*.cue | head -1)"; G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }' EXIT
+G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
-  ( cd "$DIR" && exec ./Crash_Bandicoot_2 --no-launcher "$1" --game game.toml --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port 4474 ) > logs/game.log 2>&1 &
+  ( cd "$DIR" && exec ./$EXE --no-launcher "$1" --game $CFG --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port 4474 ) > logs/game.log 2>&1 &
   G=$!
   for _ in $(seq 120); do listening && return 0; kill -0 $G 2>/dev/null || return 1; sleep 0.5; done
   return 1

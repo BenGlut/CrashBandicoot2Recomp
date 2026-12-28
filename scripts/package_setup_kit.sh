@@ -13,9 +13,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "${ROOT}"
 ARTIFACT="${1:-linux-x64}"
+# One program per edition of the disc in one kit (CMakeLists.txt). The framework's packager takes one; the others, one for each <program>.game.toml, are
+# added to its zip below.
 EXE=Crash_Bandicoot_2
-if [[ -d generated ]]; then
-  echo "error: generated/ exists; package the kit from a clean checkout" >&2
+OTHERS=(); for f in Crash_Bandicoot_2_*.game.toml; do OTHERS+=("${f%.game.toml}"); done
+if compgen -G "generated*" >/dev/null; then
+  echo "error: a generated folder exists; package the kit from a clean checkout" >&2
   exit 1
 fi
 host_cmake_args=()
@@ -48,14 +51,14 @@ if [[ "${SKIP_BUILD:-0}" != 1 ]]; then
 fi
 if [[ "$(uname -s)" == Darwin ]]; then
   # Refuse a kit that would only start where Homebrew libraries are installed.
-  if otool -L "build-ci/${EXE}" build-recompiler/psxrecomp-game \
+  if otool -L "build-ci/${EXE}" "${OTHERS[@]/#/build-ci/}" build-recompiler/psxrecomp-game \
        build-recompiler/psxrecomp-bios 2>/dev/null | grep -E '/opt/homebrew/|/usr/local/'; then
     echo "error: the kit links Homebrew libraries (listed above)" >&2
     exit 1
   fi
 fi
 args=()
-for f in CMakeLists.txt game.toml game_options.toml VERSION codegen_setup.c \
+for f in CMakeLists.txt game.toml "${OTHERS[@]/%/.game.toml}" game_options.toml VERSION codegen_setup.c \
          codegen_setup.h psx_symbols.h symbols.toml catalog_identity.json \
          disc_probe.json README.md LICENSE .recomp.json assets/psxrecomp.ico \
          assets/psxrecomp.png; do
@@ -69,7 +72,7 @@ CRASH2_RELEASE_VERSION="$(cat VERSION)" psxrecomp/tools/package_setup_host.sh \
   --display-name "Crash Bandicoot 2 Recompiled" \
   --recompiler-build build-recompiler --version-env CRASH2_RELEASE_VERSION \
   --exclude-dev-mods \
-  --disc-hint "your legally owned Crash Bandicoot 2 disc, SCES-00967, CUE/BIN" \
+  --disc-hint "your legally owned Crash Bandicoot 2 disc, European SCES-00967 or American SCUS-94154, CUE/BIN" \
   "${args[@]}"
 # The framework base tracks a stale staged overlay toolchain under
 # psxrecomp/overlay_toolchain/, with an MSYS2-built psxrecomp-game.exe and
@@ -77,6 +80,10 @@ CRASH2_RELEASE_VERSION="$(cat VERSION)" psxrecomp/tools/package_setup_host.sh \
 # the kit uses them: rebuild stages the overlay toolchain beside the product
 # from psxrecomp/recompiler/build. Drop them from every kit.
 ZIP="dist/CrashBandicoot2Recomp-$(cat VERSION)-${ARTIFACT}.zip"
+for e in "${OTHERS[@]}"; do
+  f="build-ci/${e}"; [[ -f "${f}.exe" ]] && f="${f}.exe"
+  zip -q -j "${ZIP}" "${f}"
+done
 STRAY=(psxrecomp/overlay_toolchain/psxrecomp-game.exe psxrecomp/overlay_toolchain/psxrecomp-bios.exe)
 present=()
 for f in "${STRAY[@]}"; do

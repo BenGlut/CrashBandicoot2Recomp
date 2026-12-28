@@ -98,3 +98,5 @@ starvation_dump.jsonl
 /remote/
 /saves-test/
 *.sbi
+/generated-disc2/
+/disc2

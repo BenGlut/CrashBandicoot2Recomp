@@ -6,6 +6,11 @@ id = "SCES-00967"
 players = 1
 exe = "disc/SCES_009.67"
 disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+# Two editions, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"): 1 = Europe (game.toml), 2 = USA
+# (Crash_Bandicoot_2_USA.game.toml).
+discs = ["disc/game.cue", "disc2/game.cue"]
+disc_serials = ["SCES-00967", "SCUS-94154"]
+program_discs = [1]
 load_address = "0x80010000"
 entry_pc = "0x80049DC4"
 text_size = "0x0004F800"
