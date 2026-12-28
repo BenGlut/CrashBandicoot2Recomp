@@ -36,6 +36,21 @@ English, French, German, Spanish, Italian: all on one disc, chosen in the title 
 Memory card; the card code and the name `BESCES-00967` are in the program itself (Crash 3 has them in a separate file). The title menu has
 LOAD GAME. Not tried.
 
+## Memory (seen, 2026-12-28)
+
+| Address | What |
+|---|---|
+| 0x8005F684 (copy at 0x80067824) | number of the loaded level, the number of its file: 0x3C title, 0x1C intro level, 0x02 warp room |
+
+## Seen in the running game (2026-12-28, Mac mini BB8, project build, by script)
+
+- Legal screens, logos, title with its menu in English, New Game, Cortex's scene, the intro level (played to its end with save states:
+  `tools/run/pad.py`), the warp room. 0 unknown calls. 3.2 million instructions in the interpreter after the intro level. 24.9 new pictures a
+  second at 50 VBlanks (`perf`), no sound underrun.
+- Save: the LOAD/SAVE screen is between Crash Dash and Turtle Woods in the first warp room (from the start: left 48 frames, up 70). SAVE GAME,
+  an empty slot, the name, DONE. The card then holds `BESCES-0096700375965` (name ABC).
+- A player build has no sound dump (`audio_wav`): `audio_stats` counts the audible frames; a `build.sh measure` program writes the WAV.
+
 ## Copy protection
 
 Master Recomp's scan of the three discs found only random hits in level data. To be looked at again in memory once the game runs.
