@@ -9,7 +9,7 @@
 - Serial SCES-00967, volume SCES-00967. Program SCES_009.67: load 0x80010000, entry 0x80049DC4, size 0x4F800.
 
 - Second European disc (`ISO/EuropeEDC/`): same game program. `verify-disc` accepts it through `known_boot_sha256` (run 2026-12-28).
-- American disc (`ISO/USA/`, SCUS-94154, entry 0x80049B2C): a second program, not started (`disc-facts-usa.json`).
+- American disc (`ISO/USA/`, SCUS-94154, entry 0x80049B2C): the second program (`Crash_Bandicoot_2_USA.game.toml`, `generated-disc2/`, `disc-facts-usa.json`); see American program.
 
 ## Files (read, 2026-12-28)
 
@@ -39,13 +39,13 @@ scene; the intro level comes about 3000 VBlanks later.
 ## Saves (read)
 
 Memory card; the card code and the name `BESCES-00967` are in the program itself (Crash 3 has them in a separate file). The title menu has
-LOAD GAME. Not tried.
+LOAD GAME. Tried on both programs (below). The American program writes `BASCUS-94154`.
 
 ## Memory (seen, 2026-12-28)
 
 | Address | What |
 |---|---|
-| 0x8005F684 (copy at 0x80067824) | number of the loaded level, the number of its file: 0x3C title, 0x1C intro level, 0x02 warp room, 0x1E Turtle Woods. American program: 0x8005F3EC (copy 0x8006758C), found by matching the code that reads it; not seen running |
+| 0x8005F684 (copy at 0x80067824) | number of the loaded level, the number of its file: 0x3C title, 0x1C intro level, 0x02 warp room, 0x1E Turtle Woods. American program: 0x8005F3EC (copy 0x8006758C), found by matching the code that reads it, then seen running |
 
 ## Seen in the running game (2026-12-28, Mac mini BB8, project build, by script)
 
@@ -59,6 +59,17 @@ LOAD GAME. Not tried.
   24.9 pictures a second. Music and effects are not told apart by these counts, and nothing was compared with the original.
 - One small piece of the level scripts' code cannot be compiled while the game runs ("2 unsupported") and stays in the interpreter.
 - A player build has no sound dump (`audio_wav`): `audio_stats` counts the audible frames; a `build.sh measure` program writes the WAV.
+
+## American program (seen, 2026-12-28, Mac mini SKYNET, by script)
+
+- Generated and built beside the European one (two-program layout); the European load route still passes with that layout.
+- First run: legal screens, logos, title (NEW GAME and LOAD GAME only, no language line), New Game, warp room. 60.3 VBlanks a second,
+  43 pictures (41 different), 0 unknown calls.
+- Save, restart, load: `DISC=2 tools/run/run.sh build-release tools/run/route.py save`, then `load`. Name ABC written, then read back: warp
+  room, Turtle Woods (level 0x1E), walking, pause menu. Warp room and level: peak 32766, 0 underruns, 0 unknown calls.
+  The walk to the LOAD/SAVE screen is 42 frames left (48 on the European disc), then up.
+- Nine small pieces of the level scripts' code cannot be compiled while the game runs and stay in the interpreter.
+- Not measured on this disc: new pictures a second.
 
 ## Copy protection
 
@@ -74,4 +85,5 @@ notes folder. Debug port 4474. The disc is read from `ISO/`, which git ignores.
 
 ```bash
 python3 -I "$N/shared/pool.py" build . crash2-build 'tools/run/generate.sh && tools/run/build.sh && tools/run/run.sh build-release tools/run/first_run.py 200 60' logs
+# American program: the same scripts with DISC=2 in front of each.
 ```
