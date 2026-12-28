@@ -24,7 +24,10 @@
   113 of 181 different scripts, 4844 pieces, 894 different, 72248 words, median 15, largest 213, none with an absolute jump.
   The interpreter runs it (Crash 3: under 0.1 % of the machine). `tools/study/nd_scripts.py native <extracted disc>`.
 - Pads: `InitPad` and `StartPad` (BIOS B0 0x12, 0x13) from 0x8004A4FC.
-- Still to study: frame step.
+- Frame step (read, not tried): 0x80016968 waits for one VBlank, then 0x8001698C (`sltiu v1, 0x1E`) waits for a second one when less than 30
+  ticks passed since the last picture (0x8003C13C minus the buffer's 0xC). Hence 24.9 pictures a second on PAL. The ticks elapsed are kept
+  at 0x8006CEB4. Skipping the second wait should give up to 49.75 pictures; anything the game counts per picture (script waits, animations)
+  would then run twice as fast. To try: patch that one test and compare a timed animation and a timed walk.
 
 ## Languages (read)
 
