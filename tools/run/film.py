@@ -2,7 +2,7 @@
 """film.py <folder> [look]: 30 seconds in a level (LEVEL_ID, default 1E Turtle Woods): every guest picture (frames/f0000.png and up, 50 a second),
 the game's sound (sound.wav), inputs.txt, take.txt. From the save of the memory card (route.py save). The scene is played from a save state by a fixed
 list of moves (MOVES: "frames keys,..." ), then played again from the same state at a stretch for the sound. look: only a picture every 100 VBlanks,
-to judge the moves. Start: IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh <build folder> tools/run/film.py <folder>
+to judge the moves. Start: IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-measure tools/run/film.py <folder> (the sound dump needs a measure program).
 The method (step the paused game, replay for the sound) is that of the Spyro project's film.py."""
 import os, runpy, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -67,13 +67,14 @@ def play(mode):
     return (lid(), call('dispatch_stats').get('miss_total')), a, b
 state('save'); state('load'); step(100)                        # the first load of a run does not always replay the same
 seen, _, _ = play('look' if LOOK else 'all')
-if LOOK: print(f'LOOK: level {seen[0]:02X} at the end, unknown {seen[1]}'); sys.exit(0)
+if LOOK:
+    h = call('hd_textures'); print(f'LOOK: level {seen[0]:02X} at the end, unknown {seen[1]}, HD draws {h.get("applied_draws")}, pictures {h.get("replacement_count")}'); sys.exit(0)
 again, a, b = play('')
 r = call('audio_wav', path=f'{OUT}/sound.wav', tap=0, start=str(a), count=str(b - a))
 if not r.get('ok'): sys.exit(f'FAILED: no sound: {r}')
 os.remove(f'{OUT}/one.wav')
 open(f'{OUT}/inputs.txt', 'w').write(''.join(f'{n} {k}\n' for k, n in runs))
-open(f'{OUT}/take.txt', 'w').write(f'''Crash Bandicoot 2 (Europe), build of this project's macOS kit, take "main": level {SCENE:02X}
+open(f'{OUT}/take.txt', 'w').write(f'''Crash Bandicoot 2 (Europe), measure program of this project (same commit as the macOS kit, with the sound dump), take "main": level {SCENE:02X}
 pictures: frames/f0000.png to f{NEED - 1:04d}.png, {NEED}, every guest picture, 50 a second, internal resolution {os.environ.get('IR', 'native')}, HD textures {call('hd_textures').get('applied_draws', 0) > 0 and 'on' or 'off'}
 sound: sound.wav, 44100 Hz stereo, {b - a} samples ({(b - a) / 44100:.2f} s), the same inputs played again from the same save state
 how it was played: by a script, not a person: a fixed list of moves from a save state, from a memory card save

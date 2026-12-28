@@ -100,8 +100,14 @@ cuts the three corners as well as the four). Still partly original: two text str
 
 ## Kit (2026-12-28)
 
-macOS kit of 6137684 built by `shared/mac_kit.sh` on SKYNET: SHA-256 da0ae2f3…43fce4, audit passed. Tests of the kit: `tools/run/kit.sh`
+macOS kit of e18c16d built by `shared/mac_kit.sh` on SKYNET: SHA-256 3f0c6d61…, audit passed. Tests of the kit: `tools/run/kit.sh`
 (set-up from the zip by clicks, save, HD, load; 30-minute run with `soak.py`), film with `tools/run/film.py`.
+
+Measured on this kit, set up from its zip, Mac mini SKYNET:
+- set-up, save, second start with HD Textures, load, Turtle Woods: passed; 0 sound gaps, 0 unknown code;
+- 30.0 minutes in 16 levels (changed every 2 minutes, random moves): 49.70 VBlanks a second in the slowest half minute, 0 sound gaps,
+  0 unknown dispatches, 1053 MB at the end.
+The first start with HD Textures switched on prepares them in the launcher (about 2 minutes on this Mac), then PLAY starts the game.
 
 ## Commands
 
