@@ -8,7 +8,9 @@
 source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; rm -rf logs/shots logs/walk; mkdir -p logs/shots saves-test
 export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1 PSX_INTERNAL_RESOLUTION=native PSX_SUPERSAMPLE=1.0 PSX_AA_MODE=off
 listening() { lsof -nP -iTCP:4474 -sTCP:LISTEN >/dev/null 2>&1; }
-listening && { echo "port 4474 is in use"; exit 1; }
+# a run before this one can leave the port held a moment (a compile started by the game holds it): wait two minutes at most
+for _ in $(seq 60); do listening || break; sleep 2; done
+listening && { echo "FAILED: port 4474 is in use"; exit 1; }
 CUE="$(ls ISO/*.cue | head -1)"; G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"

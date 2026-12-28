@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""route.py load [n]: the title, Load Game, the save in saves-test/card1.mcd, the warp room, Turtle Woods, by the level number in memory.
-n: LANGUAGE is first moved n times to the right on the title menu (0 to 4).
-Start it with tools/run/run.sh build-release tools/run/route.py load. Pictures: logs/route (look at load<n>-*.png). Exit 0 = the warp room
-and then a level were reached from the loaded save, with sound, and no code was called that nobody translated.
-The card must hold a save of this disc (NOTES.md, "Saves": it was made by hand through the pad, the name ABC)."""
+"""route.py load | lang <n>: drive the running game (port 4474) by the level number in memory. Pictures: logs/route. Exit 0 = seen.
+load      the title, Load Game, the save in saves-test/card1.mcd, the warp room, Turtle Woods, with sound and no unknown call.
+          The card must hold a save of this disc (NOTES.md, "Saves": it was made by hand through the pad, the name ABC).
+lang <n>  LANGUAGE moved n times to the right (1 to 4), New Game, Cortex's scene, the intro level, its pause menu (pictures lang<n>-*).
+          Not through Load Game: a save brings back the language it was made with.
+Start it with tools/run/run.sh build-release tools/run/route.py <mode>."""
 import json, os, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call, frames, picture
-if sys.argv[1:2] != ['load']: sys.exit(__doc__)
-N = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+if sys.argv[1:2] not in (['load'], ['lang']): sys.exit(__doc__)
+GOAL = sys.argv[1]; N = int(sys.argv[2]) if GOAL == 'lang' else 0
 OUT = f'{W}/logs/route'; os.makedirs(OUT, exist_ok=True)
-LEVEL = 0x8005F684; TITLE, WARP = 0x3C, 0x02             # NOTES.md, "Memory"
+LEVEL = 0x8005F684; TITLE, WARP, INTRO = 0x3C, 0x02, 0x1C             # NOTES.md, "Memory"
 B = dict(start=0x8, up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000)
 def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL), len=4)['hex']), 'little')
-def shot(n): picture(f'{OUT}/load{N}-{n}.png'); frames(10)          # the picture is written at the next frame
+def shot(n): picture(f'{OUT}/{GOAL}{N or ""}-{n}.png'); frames(10)          # the picture is written at the next frame
 def fail(why): shot('failed'); sys.exit(f'FAILED: {why} (level {lid():#x}, frame {call("frame")["frame"]})')
 def press(name, n=8, after=20):
     call('set_input', port=1, buttons=hex(0xFFFF ^ B[name])); frames(n); call('clear_input'); frames(after)
@@ -28,17 +29,24 @@ for _ in range(120):
     try: call('frame'); break
     except (OSError, ValueError): time.sleep(0.5)
 else: sys.exit('FAILED: the debug server never answered')
-if b'BESCES-00967' not in open(f'{W}/saves-test/card1.mcd', 'rb').read(0x2000): sys.exit('FAILED: no save of this disc on the card')
+if GOAL == 'load' and b'BESCES-00967' not in open(f'{W}/saves-test/card1.mcd', 'rb').read(0x2000): sys.exit('FAILED: no save of this disc on the card')
 turbo(1); limit = time.time() + 300
 while lid() != TITLE or call('frame')['frame'] < 2600:          # the menu takes the pad from about frame 2500
     if time.time() > limit: fail('the title never came')
     time.sleep(0.2)
 turbo(0); frames(200); shot('title'); said('title')
-if N:
+if GOAL == 'lang':
     press('down', 6); press('down', 6)
     for _ in range(N): press('right', 6, 120)
-    shot('language'); press('up', 6)
-else: press('down', 6)
+    shot('title-chosen'); press('up', 6); press('up', 6); press('cross', 8, 600); shot('scene')
+    turbo(1); limit = time.time() + 300
+    while lid() != INTRO:
+        if time.time() > limit: fail('the intro level never came')
+        time.sleep(0.2)
+    frames(900); turbo(0); frames(200); shot('level'); said('intro level'); press('start', 8, 120); shot('pause')
+    if call('dispatch_stats').get('miss_total') != 0: fail('code was called that nobody translated')
+    print(f'ROUTE OK: lang {N}'); sys.exit(0)
+press('down', 6)
 press('cross', 8, 700); shot('card'); frames(1500); shot('slots')      # the card is read first: slow
 press('cross', 8, 700); shot('chosen'); turbo(1); limit = time.time() + 300
 while lid() != WARP:
@@ -55,4 +63,4 @@ press('start', 8, 120); shot('pause'); print('perf', json.dumps(call('perf', win
 print('interpreter instructions', call('dirty_ram_stats').get('insns_run'))
 if after <= before: fail('no sound in the level')
 if call('dispatch_stats').get('miss_total') != 0: fail('code was called that nobody translated')
-print(f'ROUTE OK: load, language {N}, warp room, level {level:#x}')
+print(f'ROUTE OK: load, warp room, level {level:#x}')
