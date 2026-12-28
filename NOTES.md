@@ -91,6 +91,10 @@ scripts (`tools/run/coverage.py`, `soak.py`, `film.py`), never by a player. Turt
 On the disc (`S0`..`S3`, one NSF each): 02 03 06-0A 0C-13 15-29 2D-30 3B 3C. Asking for one that is not there (0x14) leaves a black, silent
 game whose pictures stop: a fault of the test, not of the game.
 
+Turtle Woods was played from its start to the warp room by `tools/run/search.py` (save states; the two jumps onto the exit platform by
+hand-written inputs, see its header): the game then showed the Cortex hologram of the warp room. 0x80060A8C is the camera's place, not
+Crash's. Snow Go (0x1D) is not finished: the search stops at the first water.
+
 ## HD textures (measured, 2026-12-28, engine cd28d4b4, Mac mini (M6))
 
 Common tool `tools/assets/dualpass.py` (hdtool 0e82db64), one picture a texture: 12524 pictures (12525 for the American disc), both passes (the second on the Apple M6),

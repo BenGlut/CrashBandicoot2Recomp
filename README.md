@@ -53,7 +53,7 @@ Captured from this port, at four times the console's resolution with HD textures
 | Area | State |
 |---|---|
 | **Start** | Legal screens, title menu, New Game, Cortex's scene, the intro level and the warp room, on macOS by script |
-| **Levels** | The intro level was played to its end by a script with save states. Scripts entered 30 of the disc's levels; a 30-minute run walked at random in 15 of them (the ending among them) on macOS, at full speed, with no sound gap. They were not played to their end |
+| **Levels** | The intro level and Turtle Woods were played to their end by scripts with save states. Scripts entered 30 of the disc's levels; a 30-minute run walked at random in 15 of them (the ending among them) on macOS, at full speed, with no sound gap. They were not played to their end |
 | **Memory card** | Saved, quit, loaded the saved game, on the European and on the American disc |
 | **Sound** | Music, effects and voices are played by the console's sound chip, from the files of your disc. The title music was measured against its notes (0.2 dB apart); not listened to by a person |
 | **macOS** | Built and played by script on Apple Silicon |
@@ -61,7 +61,7 @@ Captured from this port, at four times the console's resolution with HD textures
 | **Windows** | Kit built and checked automatically, not played |
 | **BIOS** | None to find: the free OpenBIOS comes with the kit |
 | **Languages** | The title menu has a language choice (European disc). English is what was played; French, German, Spanish and Italian were run by script into the intro level |
-| **Not tested** | Finishing the levels and the bosses, controllers |
+| **Not tested** | Finishing the other levels and the bosses, controllers |
 
 This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate: the game runs as on the console,
 drawn at a higher resolution. Tell us how far you get: [open an issue](https://github.com/BenGlut/CrashBandicoot2Recomp/issues) with
