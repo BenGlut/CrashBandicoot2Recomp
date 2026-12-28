@@ -27,6 +27,7 @@ endif()
 # A player owns one disc: a program whose disc was not read is left out of the build (PSXRECOMP_REQUIRE_GAME_C). With no C at all, both stay, and
 # the framework's own error says what is missing. Same way as the Cool Boarders 4 project's.
 file(GLOB _crash2_read "${CMAKE_CURRENT_SOURCE_DIR}/generated*/*_dispatch.c")
+find_package(Python3 COMPONENTS Interpreter)
 # crash2_program(<edition> <target> <program name> <config> <generated folder> <boot program>)
 function(crash2_program edition target exe config out boot)
     if(PSXRECOMP_REQUIRE_GAME_C AND _crash2_read AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${out}/${boot}_dispatch.c")
@@ -49,6 +50,9 @@ function(crash2_program edition target exe config out boot)
     # what codegen_setup.c has to know of this edition
     target_compile_definitions(${target} PRIVATE "CRASH2_EDITION=\"${edition}\"" "CRASH2_EXE=\"${exe}\"" "CRASH2_CONFIG=\"${config}\""
         "CRASH2_TARGET=\"${target}\"" "CRASH2_MARKER=\"${out}/${boot}_dispatch.c\"")
+    # HD textures made from the player's disc (crash2.hd-textures): it runs tools/assets/crash2_hdpack.py with the Python that builds the game.
+    target_sources(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crash2_hd_textures.cpp")
+    target_compile_definitions(${target} PRIVATE "CRASH2_PYTHON=\"${Python3_EXECUTABLE}\"" "CRASH2_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
     foreach(_cfg ${config} game_options.toml)
         add_custom_command(TARGET ${target} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
