@@ -8,20 +8,46 @@
 - Track 1: 259,602,000 bytes, MD5 10dabebd6a3efc1e1e9db4f8f3b864cb, SHA-1 b077862d2c6e1b8060c2eae2fe82e708b228de7c, CRC-32 f5e2ec49.
 - Serial SCES-00967, volume SCES-00967. Program SCES_009.67: load 0x80010000, entry 0x80049DC4, size 0x4F800.
 
-## Code
+- Second European disc (`ISO/EuropeEDC/`): same game program. `verify-disc` accepts it through `known_boot_sha256` (run 2026-12-28).
+- American disc (`ISO/USA/`, SCUS-94154, entry 0x80049B2C): a second program, not started (`disc-facts-usa.json`).
 
-To be studied: other code files (`tools/study/scan_code.py`), overlays and their load addresses, frame step, pads.
+## Files (read, 2026-12-28)
+
+- 86 files: `SYSTEM.CNF`, the program, and 42 pairs `.NSD` / `.NSF` in `S0` to `S3`. No XA, no STR, no CD audio, no other code file.
+- All 3435 pages of the level files are plain (magic 0x1234, none compressed): 2002 normal, 541 textures, 140 sound, 164 wave banks, 588 speech.
+- Music: sequences and instrument banks inside the level files (entry types 13: 82, 14: 164), played by the sound chip. Voices: type 20 entries.
+  So music and sound need no disc stream and no MDEC.
+
+## Code (read)
+
+- **Overlays:** no code file besides the program, so no `aot/overlays.json`. As in Crash 3, the level scripts (GOOL) hold machine code:
+  113 of 181 different scripts, 4844 pieces, 894 different, 72248 words, median 15, largest 213, none with an absolute jump.
+  The interpreter runs it (Crash 3: under 0.1 % of the machine). `tools/study/nd_scripts.py native <extracted disc>`.
+- Pads: `InitPad` and `StartPad` (BIOS B0 0x12, 0x13) from 0x8004A4FC.
+- Still to study: frame step.
+
+## Languages (read)
+
+English, French, German, Spanish, Italian: all on one disc, chosen in the title menu ("LANGUAGE: ..."), as in Crash 3. The menu texts are in
+`S3/S000003C.NSF`; save and pause texts are in the other level files. Not seen in a running game.
+
+## Saves (read)
+
+Memory card; the card code and the name `BESCES-00967` are in the program itself (Crash 3 has them in a separate file). The title menu has
+LOAD GAME. Not tried.
+
+## Copy protection
+
+Master Recomp's scan of the three discs found only random hits in level data. To be looked at again in memory once the game runs.
 
 - Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
 - When one loads below 0x8005F800, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
 
 ## Commands
 
-Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4474. The disc is read from `ISO/`, which git ignores.
-Start one only if the one before ended with 0.
+Every generate, build and game run goes to the Mac minis through the shared line (rules C66, C69, C71), in the background; `N` is the common
+notes folder. Debug port 4474. The disc is read from `ISO/`, which git ignores.
 
 ```bash
-tools/heavy_lock.sh crash2-gen tools/run/generate.sh
-tools/heavy_lock.sh crash2-build tools/run/build.sh
-tools/heavy_lock.sh crash2-first tools/run/run.sh build-release tools/run/first_run.py
+python3 -I "$N/shared/pool.py" build . crash2-build 'tools/run/generate.sh && tools/run/build.sh && tools/run/run.sh build-release tools/run/first_run.py 200 60' logs
 ```
