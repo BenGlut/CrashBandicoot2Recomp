@@ -31,7 +31,7 @@
 English, French, German, Spanish, Italian: all on one disc, chosen in the title menu ("LANGUAGE: ..."), as in Crash 3. The menu texts are in
 `S3/S000003C.NSF`; save and pause texts are in the other level files.
 
-Seen (2026-12-28, Mac mini SKYNET, `route.py lang 1` to `4`): for Spanish, French, German and Italian, the title menu, then New Game, Cortex's
+Seen (2026-12-28, Mac mini (M6), `route.py lang 1` to `4`): for Spanish, French, German and Italian, the title menu, then New Game, Cortex's
 scene, the intro level and its pause menu in that language; sound audible, no underrun, 0 unknown calls. Spanish also shows on Load Game.
 The voices were not listened to. A loaded save brings back the language it was made with. Level 0x1C is already the number during Cortex's
 scene; the intro level comes about 3000 VBlanks later.
@@ -54,13 +54,13 @@ LOAD GAME. Tried on both programs (below). The American program writes `BASCUS-9
   second at 50 VBlanks (`perf`), no sound underrun.
 - Save: the LOAD/SAVE screen is between Crash Dash and Turtle Woods in the first warp room (from the start: left 48 frames, up 70). SAVE GAME,
   an empty slot, the name, DONE. The card then holds `BESCES-0096700375965` (name ABC).
-- Load after a restart (`tools/run/route.py load`, Mac mini SKYNET, a new build from the commit 0b97bc1): title, Load Game shows ABC, the warp
+- Load after a restart (`tools/run/route.py load`, Mac mini (M6), a new build from the commit 0b97bc1): title, Load Game shows ABC, the warp
   room, Turtle Woods (level 0x1E), walking. Sound audible in the warp room and the level (spu_out peak 32766), 0 underruns, 0 unknown calls,
   24.9 pictures a second. Music and effects are not told apart by these counts, and nothing was compared with the original.
 - One small piece of the level scripts' code cannot be compiled while the game runs ("2 unsupported") and stays in the interpreter.
 - A player build has no sound dump (`audio_wav`): `audio_stats` counts the audible frames; a `build.sh measure` program writes the WAV.
 
-## American program (seen, 2026-12-28, Mac mini SKYNET, by script)
+## American program (seen, 2026-12-28, Mac mini (M6), by script)
 
 - Generated and built beside the European one (two-program layout); the European load route still passes with that layout.
 - First run: legal screens, logos, title (NEW GAME and LOAD GAME only, no language line), New Game, warp room. 60.3 VBlanks a second,
@@ -88,7 +88,7 @@ scripts (`tools/run/coverage.py`, `soak.py`, `film.py`), never by a player. Turt
 On the disc (`S0`..`S3`, one NSF each): 02 03 06-0A 0C-13 15-29 2D-30 3B 3C. Asking for one that is not there (0x14) leaves a black, silent
 game whose pictures stop: a fault of the test, not of the game.
 
-## HD textures (measured, 2026-12-28, engine cd28d4b4, Mac mini SKYNET)
+## HD textures (measured, 2026-12-28, engine cd28d4b4, Mac mini (M6))
 
 Common tool `tools/assets/dualpass.py` (hdtool 0e82db64), one picture a texture: 12524 pictures (12525 for the American disc), both passes (the second on the Apple M6),
 170 s in all. Share of the textured draws replaced: start and title 221469 of 231274 (95.8 %), New Game scene 394433 of 394609, warp room
@@ -100,10 +100,10 @@ cuts the three corners as well as the four). Still partly original: two text str
 
 ## Kit (2026-12-28)
 
-macOS kit of e18c16d built by `shared/mac_kit.sh` on SKYNET: SHA-256 3f0c6d61…, audit passed. Tests of the kit: `tools/run/kit.sh`
+macOS kit of e18c16d built by `shared/mac_kit.sh` on a Mac mini (M6): SHA-256 3f0c6d61…, audit passed. Tests of the kit: `tools/run/kit.sh`
 (set-up from the zip by clicks, save, HD, load; 30-minute run with `soak.py`), film with `tools/run/film.py`.
 
-Measured on this kit, set up from its zip, Mac mini SKYNET:
+Measured on this kit, set up from its zip, Mac mini (M6):
 - set-up, save, second start with HD Textures, load, Turtle Woods: passed; 0 sound gaps, 0 unknown code;
 - 30.0 minutes in 15 levels and the warp room (a new level every 2 minutes, random moves): 49.70 VBlanks a second in the slowest half minute, 0 sound gaps,
   0 unknown dispatches, 1053 MB at the end.
