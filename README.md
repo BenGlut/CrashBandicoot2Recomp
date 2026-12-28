@@ -80,6 +80,9 @@ Counted in the running game on a Mac: of the textured draws, 99 to 100 % are rep
 languages, in the warp room and at the entrance of the levels measured ([the counts](docs/hd-coverage.json)). Under 1 % of the start
 screens, two strips of text, stays as on the disc.
 
+**After loading a save state** the game is drawn without the HD pictures until it loads its textures again (a new level brings most
+of them back, a restart all of them). A memory card save is not concerned.
+
 ## Play in four steps
 
 ### 1. Download the game for your system

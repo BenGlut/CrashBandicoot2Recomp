@@ -34,3 +34,7 @@ if __name__ == '__main__':
         except ValueError: pass
         kw[k] = v
     print(json.dumps(call(sys.argv[1], **kw)))
+def hd_counts():
+    """(textured draws asked, draws a pack picture was found for) since the start. A save state load and the pack's own switch both make the
+    engine forget every uploaded texture until the game uploads it again: nothing is then drawn with a picture, and nothing says so."""
+    r = call('hd_textures'); return r.get('draw_queries', 0), r.get('matched_draws', 0)

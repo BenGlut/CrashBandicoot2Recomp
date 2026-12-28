@@ -115,6 +115,10 @@ Measured on this kit, set up from its zip, Mac mini (M6):
 Level 0x29 is the ending and the credits, not a level to walk in. In the long run its last minute was silent (no sound gap, pictures going
 on); two replays of the same level (standing, then pressing buttons; pressing from the start) had sound to its end and went back to the warp
 room, so it was not reproduced.
+**0.1.0's pictures and film had no HD textures** (found for 0.2.0): `stills.py` switched the pack off and on before each picture and
+`film.py` played from a save state; after either the engine draws no HD picture and says nothing (counts in the README's limit: matched 0 of
+17333). That is also why the floor and the life-bar face of the Cortex fight looked coarse. Retaken: stills with every textured draw on an
+HD picture, the film with 774181 of 774479; both tools now fail under 98 %. The floor stays a small tile of the game stretched wide.
 Film (`tools/run/film.py`, `hero/main`, never in git): Turtle Woods, 1500 pictures, 30.16 s of sound, 4x, HD textures, 0 unknown dispatches.
 The game makes 49.75 pictures a second (progressive PAL): encode at 199/4. The first move lists fell into the hole about 20 s in.
 0.1.0 is public with three kits. The Linux kit installed and played to Turtle Woods on a fresh Ubuntu 24.04 (software rendering, 15 minutes).

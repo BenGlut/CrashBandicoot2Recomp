@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """film.py <folder> [look]: 30 seconds in a level (LEVEL_ID, default 1E Turtle Woods): every guest picture (frames/f0000.png and up, 50 a second),
-the game's sound (sound.wav), inputs.txt, take.txt. From the save of the memory card (route.py save). The scene is played from a save state by a fixed
-list of moves (MOVES: "frames keys,..."; several lists with | between them: the first one without a black picture, a fall, is filmed), then played again from the same state at a stretch for the sound. look: only a picture every 100 VBlanks,
-to judge the moves. Start: IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-measure tools/run/film.py <folder> (the sound dump needs a measure program).
+the game's sound (sound.wav), inputs.txt, take.txt. From the save of the memory card (route.py save). The level is entered anew for each play, by a fixed
+list of moves (MOVES: "frames keys,..."; several lists with | between them: the first one without a black picture, a fall, is filmed). No save state: after a state load the engine draws no HD picture (hd_counts in dbg.py), so the film fails when
+under 98 % of the textured draws have one. look: only a picture every 100 VBlanks, to judge the moves. Start: IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-measure tools/run/film.py <folder> (the sound dump needs a measure program).
 The method (step the paused game, replay for the sound) is that of the Spyro project's film.py."""
 import os, runpy, sys, time, zlib
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
-from dbg import call, frames, picture
+from dbg import call, frames, hd_counts
 if len(sys.argv) < 2: sys.exit(__doc__)
 OUT = os.path.abspath(sys.argv[1]); LOOK = sys.argv[2:3] == ['look']; os.makedirs(f'{OUT}/frames', exist_ok=True)
 NEED = 1500; LEVEL = 0x8005F684; ASK = LEVEL + 4; WARP = 0x02; SCENE = int(os.environ.get('LEVEL_ID', '1E'), 16)
@@ -39,21 +39,21 @@ except SystemExit as e:
 sys.argv = saved_argv
 call('clear_input'); call('turbo', enabled=0); frames(100)
 call('set_input', port=1, buttons=hex(bits('start'))); frames(8); call('clear_input'); frames(100)      # out of the pause menu
-ask(WARP); frames(300); ask(SCENE); frames(600)
-r = call('pause')
-if not r.get('ok'): sys.exit(f'FAILED: {r} (PSX_X_DEBUG_PAUSE=1 is missing)')
 def step(n):
     while n > 0:
         k = min(n, 250); r = call('step', frames=k, wait=True); n -= k
         if not r.get('ok'): sys.exit(f'FAILED: step: {r}')
-def state(op):
-    r = call('savestate', slot=4, op=op)
-    if not r.get('ok'): sys.exit(f'FAILED: state {op}: {r}')
-    step(2); end = time.time() + 20
-    while call('savestate_status').get('pending'):
-        if time.time() > end: sys.exit(f'FAILED: state {op} never happened')
-        time.sleep(0.02)
-    if not call('savestate_status').get('last_ok'): sys.exit(f'FAILED: state {op} failed')
+def enter():
+    """from the warp room into the level, the game paused and stepped, so that every entry starts the same way"""
+    r = call('pause')
+    if not r.get('ok'): sys.exit(f'FAILED: {r} (PSX_X_DEBUG_PAUSE=1 is missing)')
+    for want, settle in ((WARP, 300), (SCENE, 600)):
+        call('write_bulk', addr=hex(ASK), hex=want.to_bytes(4, 'little').hex())
+        for _ in range(200):
+            if lid() == want: break
+            step(10)
+        else: sys.exit(f'FAILED: level {want:02X} never came')
+        step(settle)
 def cut(moves, need=NEED):
     runs = []; total = 0
     for keys, n in moves:
@@ -77,41 +77,41 @@ def shot(path):
     if not call('screenshot_hires', path=path).get('ok'): sys.exit('FAILED: no picture')
 def tap(): return call('audio_wav', path=f'{OUT}/one.wav', tap=0, start=-1, count=1)['tap_total']
 def play(mode, name='look'):
-    state('load'); step(1); at = 0; a = tap(); dark = 0
+    """-> (level and unknown calls at the end, sound samples first and last, black pictures, textured draws asked and found)"""
+    enter(); at = 0; dark = 0; a = tap(); q0, f0 = hd_counts()
     for keys, n in runs:
         call('set_input', port=1, buttons=hex(bits(keys)), connected=1)
-        for _ in range(n if mode else 0):
+        for _ in range(n):
             step(1); at += 1
-            if mode == 'all': shot(f'{OUT}/frames/f{at - 1:04d}.png'); squeeze(f'{OUT}/frames/f{at - 1:04d}.png')
+            if mode == 'all':
+                p = f'{OUT}/frames/f{at - 1:04d}.png'; shot(p); dark += at % 100 == 0 and black(p); squeeze(p)
             elif at % 25 == 0:
                 p = f'{OUT}/frames/{name}{at:04d}.png'; shot(p); dark += black(p)
                 if at % 100: os.remove(p)
                 else: squeeze(p)
-        if not mode: step(n)
-    b = tap(); call('clear_input'); step(2)
-    return (lid(), call('dispatch_stats').get('miss_total')), a, b, dark
-state('save'); state('load'); step(100)                        # the first load of a run does not always replay the same
-good = []
+    b = tap(); q, f = hd_counts(); call('clear_input'); step(2)
+    return (lid(), call('dispatch_stats').get('miss_total')), a, b, dark, (q - q0, f - f0)
 for i, moves in enumerate(TRIES):
-    runs = cut(moves, NEED + 100); seen, _, _, dark = play('look', f'try{i}-'); print(f'try {i}: {dark} black pictures', flush=True)
-    if not dark: good.append(i)
-    if not dark and not LOOK: break
-if not good: sys.exit('FAILED: every list of moves ends in a black picture')
-runs = cut(TRIES[good[0]])
-if not LOOK: seen, _, _, _ = play('all')
-if LOOK:
-    h = call('hd_textures'); print(f'LOOK: level {seen[0]:02X} at the end, unknown {seen[1]}, HD draws {h.get("applied_draws")}, pictures {h.get("replacement_count")}'); sys.exit(0)
-again, a, b, _ = play('')
+    runs = cut(moves, NEED + 100)
+    seen, _, _, dark, hd = play('look', f'try{i}-'); print(f'try {i}: {dark} black pictures', flush=True)
+    if dark: continue
+    if LOOK: print(f'LOOK: level {seen[0]:02X} at the end, unknown {seen[1]}, HD pictures on {hd[1]} of {hd[0]} draws'); sys.exit(0)
+    runs = cut(moves)
+    seen, a, b, dark, hd = play('all')              # pictures and sound of the same play
+    if not dark: break
+    print(f'try {i}: black pictures when filmed', flush=True)
+else: sys.exit('FAILED: every list of moves ends in a black picture')
 r = call('audio_wav', path=f'{OUT}/sound.wav', tap=0, start=str(a), count=str(b - a))
 if not r.get('ok'): sys.exit(f'FAILED: no sound: {r}')
 os.remove(f'{OUT}/one.wav')
 open(f'{OUT}/inputs.txt', 'w').write(''.join(f'{n} {k}\n' for k, n in runs))
 open(f'{OUT}/take.txt', 'w').write(f'''Crash Bandicoot 2 (Europe), measure program of this project (same commit as the macOS kit, with the sound dump), take "main": level {SCENE:02X}
-pictures: frames/f0000.png to f{NEED - 1:04d}.png, {NEED}, every guest picture, 50 a second, internal resolution {os.environ.get('IR', 'native')}, HD textures {call('hd_textures').get('applied_draws', 0) > 0 and 'on' or 'off'}
-sound: sound.wav, 44100 Hz stereo, {b - a} samples ({(b - a) / 44100:.2f} s), the same inputs played again from the same save state
-how it was played: by a script, not a person: a fixed list of moves from a save state, from a memory card save
+pictures: frames/f0000.png to f{NEED - 1:04d}.png, {NEED}, every guest picture, 50 a second, internal resolution {os.environ.get('IR', 'native')}
+HD textures: a picture of the pack on {hd[1]} of {hd[0]} textured draws of the take
+sound: sound.wav, 44100 Hz stereo, {b - a} samples ({(b - a) / 44100:.2f} s), of the same play
+how it was played: by a script, not a person: a fixed list of moves from the level's entry, from a memory card save
 unknown dispatches: {seen[1]}
 ''')
-if seen != again: sys.exit('FAILED: the two plays did not end the same')
+if hd[1] < 0.98 * hd[0] or not hd[0]: sys.exit(f'FAILED: HD pictures on only {hd[1]} of {hd[0]} draws')
 if seen[1] != 0: sys.exit('FAILED: code was called that nobody translated')
-print(f'FILM OK: {NEED} pictures, {(b - a) / 44100:.2f} s of sound')
+print(f'FILM OK: {NEED} pictures, {(b - a) / 44100:.2f} s of sound, HD pictures on {hd[1]} of {hd[0]} draws')

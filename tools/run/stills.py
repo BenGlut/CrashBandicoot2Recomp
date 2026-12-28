@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""stills.py <folder>: the pictures of the README and the game's page, at 4x with HD textures, and each again without them (<name>_o.png).
+"""stills.py <folder>: the pictures of the README and the game's page, at 4x with HD textures. It fails when the HD pictures are not the ones
+being drawn: it never switches the pack during the run and never loads a save state (see hd_counts in dbg.py).
 From the save of the memory card: the title, the warp room, then levels asked by number and walked into for a moment. Needs HD textures on and
 PSX_X_DEBUG_PAUSE=1: IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh <build folder> tools/run/stills.py <folder>"""
 import os, runpy, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
-from dbg import call, frames
+from dbg import call, frames, hd_counts
 if len(sys.argv) < 2: sys.exit(__doc__)
 OUT = os.path.abspath(sys.argv[1]); os.makedirs(OUT, exist_ok=True)
 LEVEL = 0x8005F684; ASK = LEVEL + 4; TITLE, WARP = 0x3C, 0x02
@@ -13,12 +14,10 @@ def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL),
 def ok(r):
     if not r.get('ok'): sys.exit(f'FAILED: {r}')
 def take(name):
-    ok(call('pause'))
-    for suffix, on in (('', 1), ('_o', 0)):
-        ok(call('hd_textures', replacements=on)); ok(call('step', frames=4, wait=True))
-        ok(call('screenshot_hires', path=f'{OUT}/{name}{suffix}.png'))
-    ok(call('hd_textures', replacements=1)); ok(call('continue'))
-    print(f'STILL {name}: level {lid():02X}', flush=True)
+    asked, found = hd_counts(); frames(10); a, f = hd_counts(); asked, found = a - asked, f - found
+    if not asked or found < 0.98 * asked: sys.exit(f'FAILED: {name}: {found} of {asked} textured draws have an HD picture')
+    ok(call('pause')); ok(call('screenshot_hires', path=f'{OUT}/{name}.png')); ok(call('continue'))
+    print(f'STILL {name}: level {lid():02X}, HD pictures on {found} of {asked} draws', flush=True)
 def ask(want):
     for _ in range(4):
         call('write_bulk', addr=hex(ASK), hex=want.to_bytes(4, 'little').hex()); end = time.time() + 10
