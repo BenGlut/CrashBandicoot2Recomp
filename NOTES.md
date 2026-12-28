@@ -45,7 +45,7 @@ LOAD GAME. Not tried.
 
 | Address | What |
 |---|---|
-| 0x8005F684 (copy at 0x80067824) | number of the loaded level, the number of its file: 0x3C title, 0x1C intro level, 0x02 warp room |
+| 0x8005F684 (copy at 0x80067824) | number of the loaded level, the number of its file: 0x3C title, 0x1C intro level, 0x02 warp room, 0x1E Turtle Woods. American program: 0x8005F3EC (copy 0x8006758C), found by matching the code that reads it; not seen running |
 
 ## Seen in the running game (2026-12-28, Mac mini BB8, project build, by script)
 

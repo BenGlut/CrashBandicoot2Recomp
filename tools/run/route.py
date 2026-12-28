@@ -12,7 +12,7 @@ from dbg import call, frames, picture
 if sys.argv[1:2] not in (['load'], ['lang']): sys.exit(__doc__)
 GOAL = sys.argv[1]; N = int(sys.argv[2]) if GOAL == 'lang' else 0
 OUT = f'{W}/logs/route'; os.makedirs(OUT, exist_ok=True)
-LEVEL = 0x8005F684; TITLE, WARP, INTRO = 0x3C, 0x02, 0x1C             # NOTES.md, "Memory"
+LEVEL = 0x8005F3EC if os.environ.get('DISC') == '2' else 0x8005F684; TITLE, WARP, INTRO = 0x3C, 0x02, 0x1C             # NOTES.md, "Memory"
 B = dict(start=0x8, up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000)
 def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL), len=4)['hex']), 'little')
 def shot(n): picture(f'{OUT}/{GOAL}{N or ""}-{n}.png'); frames(10)          # the picture is written at the next frame
