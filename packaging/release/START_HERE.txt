@@ -1,10 +1,11 @@
 Crash Bandicoot 2 Recompiled @VERSION@
 
-1. Open Crash_Bandicoot_2 (Crash_Bandicoot_2.exe on Windows).
-2. In the setup window, click "Browse Disc" and choose the .cue file of your own
-   Crash Bandicoot 2 disc, SCES-00967.
+1. Open the program of your disc (add .exe on Windows):
+     Crash_Bandicoot_2       European disc, SCES-00967
+     Crash_Bandicoot_2_USA   American disc, SCUS-94154
+2. In the setup window, click "Browse Disc" and choose the .cue file of your own disc.
 3. Click "Generate & rebuild" and wait. The game is built on your computer.
 
 No game disc, game code or retail BIOS is included. OpenBIOS is bundled.
-Your memory cards are inside this folder, in saves or in build-release/saves.
+Your memory cards are inside this folder, in saves or in build-release/saves: keep it when you update.
 What you need and how to install the build tools: README.md.

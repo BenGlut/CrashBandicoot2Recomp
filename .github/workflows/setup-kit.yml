@@ -83,7 +83,7 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Crash Bandicoot 2 - Cortex Strikes Back \(Europe\) \(En,Fr,De,Es,It\).*\.(bin|cue)$|(^|/)(S0000002\.NSF|S000000C\.NSF|S0000013\.NSF|S0000015\.NSF|S0000017\.NSF|S000001C\.NSF|S000001F\.NSF|S0000024\.NSF|S000002D\.NSF|S000002E\.NSF|S000002F\.NSF|S0000030\.NSF|SCES_009\.67)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Crash Bandicoot 2 - Cortex Strikes Back \(.*\.(bin|cue)$|\.ns[df]$|(^|/)(SCES_009\.67|SCUS_941\.54)$|-texture-replacements/|(^|/)mods/texture-packs/|(^|/)texupload-|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
@@ -178,7 +178,7 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           python -c "import sys, zipfile; print(chr(10).join(zipfile.ZipFile(sys.argv[1]).namelist()))" "${Z}" | tr -d '\r' > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Crash Bandicoot 2 - Cortex Strikes Back \(Europe\) \(En,Fr,De,Es,It\).*\.(bin|cue)$|(^|/)(S0000002\.NSF|S000000C\.NSF|S0000013\.NSF|S0000015\.NSF|S0000017\.NSF|S000001C\.NSF|S000001F\.NSF|S0000024\.NSF|S000002D\.NSF|S000002E\.NSF|S000002F\.NSF|S0000030\.NSF|SCES_009\.67)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Crash Bandicoot 2 - Cortex Strikes Back \(.*\.(bin|cue)$|\.ns[df]$|(^|/)(SCES_009\.67|SCUS_941\.54)$|-texture-replacements/|(^|/)mods/texture-packs/|(^|/)texupload-|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
@@ -252,7 +252,7 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Crash Bandicoot 2 - Cortex Strikes Back \(Europe\) \(En,Fr,De,Es,It\).*\.(bin|cue)$|(^|/)(S0000002\.NSF|S000000C\.NSF|S0000013\.NSF|S0000015\.NSF|S0000017\.NSF|S000001C\.NSF|S000001F\.NSF|S0000024\.NSF|S000002D\.NSF|S000002E\.NSF|S000002F\.NSF|S0000030\.NSF|SCES_009\.67)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Crash Bandicoot 2 - Cortex Strikes Back \(.*\.(bin|cue)$|\.ns[df]$|(^|/)(SCES_009\.67|SCUS_941\.54)$|-texture-replacements/|(^|/)mods/texture-packs/|(^|/)texupload-|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
