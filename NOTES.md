@@ -49,6 +49,10 @@ LOAD GAME. Not tried.
   second at 50 VBlanks (`perf`), no sound underrun.
 - Save: the LOAD/SAVE screen is between Crash Dash and Turtle Woods in the first warp room (from the start: left 48 frames, up 70). SAVE GAME,
   an empty slot, the name, DONE. The card then holds `BESCES-0096700375965` (name ABC).
+- Load after a restart (`tools/run/route.py load`, Mac mini SKYNET, a new build from the commit 0b97bc1): title, Load Game shows ABC, the warp
+  room, Turtle Woods (level 0x1E), walking. Sound audible in the warp room and the level (spu_out peak 32766), 0 underruns, 0 unknown calls,
+  24.9 pictures a second. Music and effects are not told apart by these counts, and nothing was compared with the original.
+- One small piece of the level scripts' code cannot be compiled while the game runs ("2 unsupported") and stays in the interpreter.
 - A player build has no sound dump (`audio_wav`): `audio_stats` counts the audible frames; a `build.sh measure` program writes the WAV.
 
 ## Copy protection
