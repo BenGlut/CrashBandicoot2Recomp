@@ -2,10 +2,11 @@
 """coverage.py <tag> start|menus|levels [ids in hex]: how many textured draws the HD pack replaces, scene by scene, from the engine's counters.
   tools/run/run.sh build-release tools/run/coverage.py a start                 from power on: title, New Game, intro, warp room (50 Hz, Europe)
   tools/run/run.sh build-release tools/run/coverage.py a menus                 the title menu in each of the five languages
-  tools/run/run.sh build-release tools/run/coverage.py a levels [09 1E ...]    then each level (all of the disc without ids), asked from the warp room
+  tools/run/run.sh build-release tools/run/coverage.py a levels [09 1E ...]    then each level (all of the disc without ids), asked from the warp room:
+                                                                               counted at its start, then while walking on (rows "level XX walked")
 The build's pack must be there and switched on (tools/run/hd_on.sh). Rows go to logs/coverage.jsonl: matched, really drawn in HD (applied) and textured draws (the source of
 docs/hd-coverage.json). A level is asked by writing its number where the game keeps the next one (NOTES.md, "Memory")."""
-import json, os, sys, time
+import json, os, struct, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call, frames, picture
@@ -23,6 +24,11 @@ def note(scene, a):
     return count()
 def press(mask, n=8, after=20):
     call('set_input', port=1, buttons=hex(0xFFFF ^ mask)); frames(n); call('clear_input'); frames(after)
+def camera():                                        # European disc only; it follows Crash along the path (NOTES.md)
+    return None if US else struct.unpack('<3i', bytes.fromhex(call('read_ram', addr='0x80060A8C', len=12)['hex']))
+def walk():                                          # the start of a level is not the level: walk, jump, look to both sides
+    for turn in (0, 0x80, 0x20, 0, 0, 0):
+        press(0x10 | turn, 50, 5); press(0x10 | 0x4000, 14, 25); press(0x10, 40, 5)
 def wait_level(v, seconds=60):
     end = time.time() + seconds
     while lid() != v:
@@ -67,4 +73,6 @@ if GOAL == 'levels':
         if not r.get('ok'): sys.exit('FAILED: write: %s' % r)
         if not wait_level(level, 40): print('SKIP level %02X never came' % level, flush=True); continue
         frames(900); a = note('level %02X' % level, a)
+        was = camera(); walk(); a = note('level %02X walked' % level, a)
+        print('CONTROL %02X: camera %s -> %s%s' % (level, was, camera(), '' if was != camera() else ' (did not move: look at the two pictures)'), flush=True)
 print('COVER OK')

@@ -80,6 +80,14 @@ Counted in the running game on a Mac: of the textured draws, 99 to 100 % are rep
 languages, in the warp room and at the entrance of the levels measured ([the counts](docs/hd-coverage.json)). Under 1 % of the start
 screens, two strips of text, stays as on the disc.
 
+**Stretched pictures.** The game draws some small pictures over large shapes: the hazard stripes on the floor of the fight against Cortex
+are 16×8 dots shown eleven times larger. With HD textures on, the textures are therefore filtered too (the engine's bilinear filter): the
+edges are smooth instead of stepped. To see the dots as they are, set Texture filtering to Nearest in the settings.
+
+<p align="center"><img src="docs/screenshots/floor-before-after.jpg" alt="The striped floor under Crash, with stepped edges above and smooth edges below" width="640"></p>
+
+<p align="center"><sub>The floor of the fight against Cortex, both with HD textures: dot by dot (above), filtered as in 0.2.0 (below).</sub></p>
+
 **After loading a save state** the game is drawn without the HD pictures until it loads its textures again (a new level brings most
 of them back, a restart all of them). A memory card save is not concerned.
 

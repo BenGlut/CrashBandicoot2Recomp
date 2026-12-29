@@ -2,6 +2,12 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0 (2026-12-29)
+
+- HD Textures: where the game stretches a small picture, the edges are now smooth instead of stepped (the hazard stripes on the floor of the
+  fight against Cortex, close scenery). The engine's bilinear texture filter comes with HD Textures; your Texture filtering setting wins.
+  Cut-out leaves keep their outline: the engine no longer lets the empty dots of an HD picture darken it.
+
 ## 0.1.0 (2026-12-28)
 
 First public version.

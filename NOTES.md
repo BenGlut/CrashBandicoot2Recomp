@@ -131,6 +131,17 @@ macOS captures of the same kind (0x80146654, 0x8016CA54): a `jalr s5, ra` is fol
 as instructions (words like 4DE25800, 46404281). The Linux bytes themselves were not kept. Nothing is lost: the interpreter runs them.
 The first start with HD Textures switched on prepares them in the launcher (about 2 minutes on this Mac), then PLAY starts the game.
 
+## Stretched pictures (seen, 2026-12-29, Mac mini (M6))
+
+`tools/run/name.py` names every picture on screen from the game's drawing list and says how far each is stretched. Eight views (title, warp
+room, levels 07, 1E, 1D, two moments a level): every picture known to the disc reader and drawn with its HD picture. What looked coarse is
+stretch: the red floor of the fight against Cortex is the hazard stripe, 16x8 texels tinted red, 11 screen pixels a texel; rails are 4x32
+gradients stretched 45 to 53 times along their even direction. The engine's bilinear filter (1) smooths them; HD Textures asks for it.
+Its "stable" filter draws as nearest unless the geometry correction is on. As it was, the bilinear filter read the black of an HD picture's
+empty dots and drew a dark line around cut-out leaves: cured in the engine (branch hd-filter-holes, framework_pins.txt); a change of the pack
+cannot cure it (the leaves are see-through pictures, whose empty dots must stay four zeros). The screen shows the picture drawn before: after a change of
+filter, wait three pictures of the game (6 VBlanks) before a screenshot, or it shows the old setting.
+
 ## Commands
 
 Every generate, build and game run goes to the Mac minis through the shared line (rules C66, C69, C71), in the background; `N` is the common

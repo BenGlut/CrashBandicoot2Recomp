@@ -214,9 +214,14 @@ bool cached(const ModPrepareContext& context, std::map<std::string, fs::path>&, 
     return false;
 }
 
+/* The game stretches small pictures over large shapes (the hazard stripes on the floor of the fight against Cortex: 16x8 texels, 11 times),
+ * where even four times more dots read one by one show steps. So the engine's bilinear filter (1) comes with HD Textures. Its "stable" filter
+ * changes nothing here: it wants the geometry correction, which is off. The player's Texture filtering setting wins. */
 void activate() {
-    if (!pack_dir.empty() && read_pack(pack_dir).present)
+    if (!pack_dir.empty() && read_pack(pack_dir).present) {
         psx_mod_set_hd_texture_fallback(psx_path::utf8(pack_dir).c_str());
+        psx_mod_set_texture_filter(1);
+    }
 }
 
 const bool registered = mod_register_media_preparer("crash2.hd-textures", prepare, cached) &&
