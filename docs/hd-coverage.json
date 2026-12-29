@@ -1,10 +1,18 @@
 {
- "version": "0.1.0",
- "where": "the 0.1.0 macOS kit (e18c16d) set up from its zip, the pack its own launcher made, Mac mini (M6), OpenGL; levels at their entrance",
+ "version": "0.2.0",
+ "where": "the 0.2.0 macOS kit (95fbc86) set up from its zip, the pack its own launcher made, Mac mini (M6), OpenGL; each level at its entrance and again after Crash walked on (all reached the game by number from the warp room, and he answered the pad)",
  "scenes": {
   "start and title": [
-   229835,
-   231595
+   230156,
+   231916
+  ],
+  "new game scene": [
+   393280,
+   393344
+  ],
+  "warp room": [
+   214489,
+   214489
   ],
   "menus en": [
    48150,
@@ -26,29 +34,281 @@
    50850,
    50850
   ],
-  "new game scene": [
-   396439,
-   396503
-  ],
-  "warp room": [
-   214953,
-   214953
-  ],
   "level 03": [
-   204518,
-   204735
+   204587,
+   204806
+  ],
+  "level 03 walked": [
+   447643,
+   447681
   ],
   "level 06": [
-   130323,
-   130516
+   130825,
+   131148
+  ],
+  "level 06 walked": [
+   255709,
+   255732
+  ],
+  "level 07": [
+   263381,
+   263399
+  ],
+  "level 07 walked": [
+   269123,
+   269123
+  ],
+  "level 08": [
+   201050,
+   201077
+  ],
+  "level 08 walked": [
+   402265,
+   402277
   ],
   "level 09": [
-   175598,
-   175614
+   175326,
+   175342
+  ],
+  "level 09 walked": [
+   305506,
+   305508
+  ],
+  "level 0A": [
+   410805,
+   413386
+  ],
+  "level 0A walked": [
+   370661,
+   373825
+  ],
+  "level 0C": [
+   226606,
+   226631
+  ],
+  "level 0C walked": [
+   183720,
+   183809
+  ],
+  "level 0D": [
+   237235,
+   237247
+  ],
+  "level 0D walked": [
+   625162,
+   626928
+  ],
+  "level 0E": [
+   325230,
+   325246
+  ],
+  "level 0E walked": [
+   331972,
+   334256
+  ],
+  "level 0F": [
+   205637,
+   205647
+  ],
+  "level 0F walked": [
+   349309,
+   349443
+  ],
+  "level 10": [
+   274122,
+   274132
+  ],
+  "level 10 walked": [
+   353678,
+   353678
+  ],
+  "level 11": [
+   240935,
+   241074
+  ],
+  "level 11 walked": [
+   407934,
+   408048
+  ],
+  "level 12": [
+   185725,
+   185735
+  ],
+  "level 12 walked": [
+   555155,
+   556300
+  ],
+  "level 13": [
+   244618,
+   244630
+  ],
+  "level 13 walked": [
+   308790,
+   308803
+  ],
+  "level 15": [
+   260984,
+   260994
+  ],
+  "level 15 walked": [
+   418160,
+   418274
+  ],
+  "level 16": [
+   270657,
+   270689
+  ],
+  "level 16 walked": [
+   326569,
+   326649
+  ],
+  "level 17": [
+   286046,
+   286056
+  ],
+  "level 17 walked": [
+   103694,
+   103694
+  ],
+  "level 18": [
+   263479,
+   263491
+  ],
+  "level 18 walked": [
+   69626,
+   69626
+  ],
+  "level 19": [
+   212124,
+   212134
+  ],
+  "level 19 walked": [
+   292454,
+   293203
+  ],
+  "level 1A": [
+   449721,
+   449742
+  ],
+  "level 1A walked": [
+   590908,
+   590913
+  ],
+  "level 1B": [
+   210636,
+   210646
+  ],
+  "level 1B walked": [
+   85133,
+   85133
+  ],
+  "level 1D": [
+   232923,
+   232935
+  ],
+  "level 1D walked": [
+   275323,
+   275494
   ],
   "level 1E": [
-   276160,
-   276172
+   274456,
+   274468
+  ],
+  "level 1E walked": [
+   445308,
+   445434
+  ],
+  "level 1F": [
+   269219,
+   269231
+  ],
+  "level 1F walked": [
+   440243,
+   440246
+  ],
+  "level 20": [
+   208854,
+   208866
+  ],
+  "level 20 walked": [
+   324865,
+   324884
+  ],
+  "level 21": [
+   250090,
+   250102
+  ],
+  "level 21 walked": [
+   278222,
+   278226
+  ],
+  "level 22": [
+   250111,
+   250121
+  ],
+  "level 22 walked": [
+   313764,
+   313801
+  ],
+  "level 23": [
+   214397,
+   214407
+  ],
+  "level 23 walked": [
+   310709,
+   312021
+  ],
+  "level 24": [
+   250748,
+   250760
+  ],
+  "level 24 walked": [
+   438827,
+   438888
+  ],
+  "level 25": [
+   218667,
+   218677
+  ],
+  "level 25 walked": [
+   137668,
+   137668
+  ],
+  "level 26": [
+   241696,
+   241717
+  ],
+  "level 26 walked": [
+   331882,
+   331910
+  ],
+  "level 27": [
+   280780,
+   280823
+  ],
+  "level 27 walked": [
+   256853,
+   256903
+  ],
+  "level 28": [
+   156385,
+   156578
+  ],
+  "level 28 walked": [
+   389855,
+   390604
+  ],
+  "level 29": [
+   279400,
+   279481
+  ],
+  "level 29 walked": [
+   332182,
+   332238
+  ],
+  "level 2D": [
+   1341,
+   1353
   ]
  },
  "counter": "applied_draws",

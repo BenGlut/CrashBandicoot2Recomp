@@ -131,6 +131,18 @@ macOS captures of the same kind (0x80146654, 0x8016CA54): a `jalr s5, ra` is fol
 as instructions (words like 4DE25800, 46404281). The Linux bytes themselves were not kept. Nothing is lost: the interpreter runs them.
 The first start with HD Textures switched on prepares them in the launcher (about 2 minutes on this Mac), then PLAY starts the game.
 
+## Kit 0.2.0 (2026-12-29)
+
+macOS kit of 95fbc86 (`shared/mac_kit.sh`, pool), measured set up from its zip on a Mac mini (M6):
+- set-up by clicks, save, second start with HD Textures, load, Turtle Woods: passed;
+- HD counts (`docs/hd-coverage.json`): 99.1 % at the lowest, 35 level ids entered by number from the warp room, each counted on arrival and
+  after walking. Crash answers the pad after entry by number (the camera moved, or he died and came back), so portals are not needed here.
+  `coverage.py levels` stops at 2E: the warp room does not come back from it;
+- 20 minutes, 10 levels (`kit.sh soak`), twice: 49.71 then 49.70 VBlanks a second in the slowest half minute, 0 unknown dispatches; sound
+  gaps 1 (at 529 s, level 0x23) then 0.
+`kit.sh` now only talks to, and only stops, a game started from the kit's own folder: once another program held port 4474 and the script
+read its memory.
+
 ## Stretched pictures (seen, 2026-12-29, Mac mini (M6))
 
 `tools/run/name.py` names every picture on screen from the game's drawing list and says how far each is stretched. Eight views (title, warp

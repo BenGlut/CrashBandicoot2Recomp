@@ -88,7 +88,7 @@ state = "Run by test scripts on macOS, European and American disc"
 
 [[status]]
 area = "Levels and bosses"
-state = "The intro level finished by a script with save states; 30 levels entered, 15 walked in a 30-minute run; none of the others played to its end"
+state = "The intro level and Turtle Woods finished by scripts with save states; 35 levels and scenes entered; none of the others played to its end"
 
 [[status]]
 area = "Languages other than English"
@@ -99,7 +99,7 @@ area = "Controllers and sound, tried by a person"
 state = "Not tested"
 
 [[known_issues]]
-text = "Only the intro level was finished in the tests, by a script with save states."
+text = "Only the intro level and Turtle Woods were finished in the tests, by scripts with save states."
 
 [[known_issues]]
 text = "The setup needs Python 3.11 or newer installed; the 3.9 that comes with macOS is not enough."

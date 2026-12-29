@@ -53,7 +53,7 @@ Captured from this port, at four times the console's resolution with HD textures
 | Area | State |
 |---|---|
 | **Start** | Legal screens, title menu, New Game, Cortex's scene, the intro level and the warp room, on macOS by script |
-| **Levels** | The intro level and Turtle Woods were played to their end by scripts with save states. Scripts entered 30 of the disc's levels; a 30-minute run walked at random in 15 of them (the ending among them) on macOS, at full speed, with no sound gap. They were not played to their end |
+| **Levels** | The intro level and Turtle Woods were played to their end by scripts with save states. Scripts entered 35 levels and scenes of the disc and walked a few steps in each. On the 0.2.0 macOS kit, two 20-minute runs walked at random in 10 levels at full speed: one had a single sound gap, the other none. The levels were not played to their end |
 | **Memory card** | Saved, quit, loaded the saved game, on the European and on the American disc |
 | **Sound** | Music, effects and voices are played by the console's sound chip, from the files of your disc. The title music was measured against its notes (0.2 dB apart); not listened to by a person |
 | **macOS** | Built and played by script on Apple Silicon |
@@ -77,8 +77,8 @@ The first pass cleans up and rounds the outlines, the second is an AI (Real-ESRG
 renderer and, for the second pass, a graphics card with Vulkan or Metal; without one you get the first pass alone.
 
 Counted in the running game on a Mac: of the textured draws, 99 to 100 % are replaced at the start, in the title menu of the five
-languages, in the warp room and at the entrance of the levels measured ([the counts](docs/hd-coverage.json)). Under 1 % of the start
-screens, two strips of text, stays as on the disc.
+languages, in the warp room and in 35 levels and scenes of the disc, at their entrance and again after Crash walked on a few steps
+([the counts](docs/hd-coverage.json)). Under 1 % of the start screens, two strips of text, stays as on the disc.
 
 **Stretched pictures.** The game draws some small pictures over large shapes: the hazard stripes on the floor of the fight against Cortex
 are 16×8 dots shown eleven times larger. With HD textures on, the textures are therefore filtered too (the engine's bilinear filter): the

@@ -10,9 +10,12 @@
 source "$(dirname "$0")/env.sh"; MODE="$1"; L="$W/logs/kit"; CUE="$W/$CUE"; mkdir -p "$L" logs/shots
 export PSX_PORT=4474
 busy() { lsof -nP -iTCP:4474 -sTCP:LISTEN >/dev/null 2>&1; }
-free_port() { local n=0; while busy && [ $n -lt 150 ]; do sleep 2; n=$((n + 1)); done; busy && { echo "FAILED: port 4474 stays taken"; exit 1; }; return 0; }
+# only a game started from this kit's folder is ours: the script neither talks to another program on the port nor stops it
+mine() { local p; [ -n "${K:-}" ] && for p in $(lsof -nP -t -iTCP:4474 -sTCP:LISTEN 2>/dev/null); do lsof -a -p $p -d cwd -Fn 2>/dev/null | grep -q "^n$(cd "$K" && pwd -P)" && echo $p; done; return 0; }
+holder() { local p; for p in $(lsof -nP -t -iTCP:4474 -sTCP:LISTEN 2>/dev/null); do echo "port 4474 is held by: $(ps -o pid=,command= -p $p | cut -c1-200)"; done; }
+free_port() { local n=0; while busy && [ $n -lt 150 ]; do sleep 2; n=$((n + 1)); done; busy && { echo "FAILED: port 4474 stays taken"; holder; exit 1; }; return 0; }
 R=""; stop() { [ -n "$R" ] && { kill $R 2>/dev/null; pkill -P $R 2>/dev/null; wait $R 2>/dev/null; }; R=""
-  for p in $(lsof -nP -t -iTCP:4474 -sTCP:LISTEN 2>/dev/null); do kill $p 2>/dev/null; done; return 0; }; trap stop EXIT
+  for p in $(mine); do kill $p 2>/dev/null; done; return 0; }; trap stop EXIT
 HIDE="LNG_TEST_HIDDEN=1 PSX_HIDDEN_WINDOW=1"; [ -n "${SHOW:-}" ] && HIDE=""
 open_kit() {                       # open_kit <name> <seconds to wait for the game> <launcher script> [arguments]: what a double click does
   local name="$1" limit="$2" script="$3" t; shift 3; free_port; t=$(date +%s)
@@ -21,10 +24,10 @@ open_kit() {                       # open_kit <name> <seconds to wait for the ga
       zsh -lc '[ -n "$1" ] && PATH="$1:$PATH"; shift; exec ./Crash_Bandicoot_2 "$@"' kit "${KIT_PATH:-/opt/homebrew/bin:$HOME/.local/bin}" "$@" ) > "$L/$name.log" 2>&1 & R=$!
   while [ $(( $(date +%s) - t )) -lt "$limit" ]; do
     sleep 2
-    busy && { echo "$name: the game runs $(( $(date +%s) - t )) s after opening"; return 0; }
+    [ -n "$(mine)" ] && { echo "$name: the game runs $(( $(date +%s) - t )) s after opening"; return 0; }
     kill -0 $R 2>/dev/null || break
   done
-  echo "FAILED: $name: the game did not start"; grep -v audiodiag "$L/$name.log" | tail -25 | cut -c1-200; exit 1
+  echo "FAILED: $name: the game did not start"; holder; grep -v audiodiag "$L/$name.log" | tail -25 | cut -c1-200; exit 1
 }
 # The first start with a mod switched on prepares it in a window that takes the clicks: PLAY is clicked again and again until the game runs.
 play() { local s="wait:120;shot:$L/$1-1.png;click:969,820;wait:600;shot:$L/$1-2.png" i; for i in $(seq 26); do s="$s;wait:600;click:969,820"; done; echo "$s;wait:100000000"; }
