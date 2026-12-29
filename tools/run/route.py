@@ -7,7 +7,7 @@ load      the title, Load Game, the save in saves-test/card1.mcd, the warp room,
 lang <n>  LANGUAGE moved n times to the right (1 to 4), New Game, Cortex's scene, the intro level, its pause menu (pictures lang<n>-*).
           Not through Load Game: a save brings back the language it was made with.
 Start it with tools/run/run.sh build-release tools/run/route.py <mode>."""
-import json, os, sys, time
+import json, os, struct, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call, frames, picture
@@ -19,6 +19,11 @@ OUT = f'{W}/logs/route'; os.makedirs(OUT, exist_ok=True)
 LEVEL = 0x8005F3EC if os.environ.get('DISC') == '2' else 0x8005F684; TITLE, WARP, INTRO = 0x3C, 0x02, 0x1C             # NOTES.md, "Memory"
 B = dict(start=0x8, up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000)
 def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL), len=4)['hex']), 'little')
+def at_save_screen():
+    """the camera looks at the LOAD/SAVE screen (European program only: elsewhere it is taken for granted)"""
+    if US: return True
+    x, _, z = struct.unpack('<3i', bytes.fromhex(call('read_ram', addr='0x80060A8C', len=12)['hex']))
+    return abs(x) < 4000 and abs(z) < 4000
 def shot(n): picture(f'{OUT}/{GOAL}{N or ""}-{n}.png'); frames(10)          # the picture is written at the next frame
 def fail(why): shot('failed'); sys.exit(f'FAILED: {why} (level {lid():#x}, frame {call("frame")["frame"]})')
 def press(name, n=8, after=20):
@@ -64,7 +69,12 @@ if GOAL == 'save':
     for _ in range(3): press('cross', 8, 200)                          # what is still said in the warp room
     frames(400); shot('warproom')
     press('left', 42 if US else 48, t(30)); shot('left'); press('up', t(30), t(20)); press('up', t(40), t(60))
-    frames(1500); shot('loadsave')                                      # the card is read first: slow
+    frames(1500)                                                        # the card is read first: slow
+    for _ in range(3):                                                  # the walk is timed by the host: it can stop beside the screen
+        if at_save_screen(): break
+        press('up', t(8), t(20)); frames(1500)
+    shot('loadsave')
+    if not at_save_screen(): fail('the LOAD/SAVE screen did not open')
     press('cross', 8, 700); shot('slots'); press('cross', 8, 900); shot('name')
     for k in (0, 1, 2):                                                 # A, B, C
         if k: press('right', 6, 15)
