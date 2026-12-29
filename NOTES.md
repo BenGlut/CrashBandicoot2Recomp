@@ -174,8 +174,10 @@ macOS kit of 2ae0401 (`shared/mac_kit.sh`, pool), Mac mini (M6):
 - a save state with HD Textures on: 72811 of 72811 draws in HD after loading it, in the same run and after a restart (`hdstate.py`);
 - over the public 0.2.0 (`kit.sh update`): rebuild asked, card and settings kept, an old save state loads without its HD pictures until the
   next level (13 % of the draws), five minutes 49.73 VBlanks a second, 0 sound gaps;
-- 20 minutes, 10 levels (`kit.sh soak`, alone): 49.72 in the slowest half minute, 0 sound gaps, 0 unknown dispatches, 1041 MB at the end.
-  The share of real play (rule C98) was not counted by that run.
+- 20 minutes, 10 levels (`kit.sh soak`, alone): 49.73 in the slowest half minute, 0 sound gaps, 0 unknown dispatches, 1029 MB at the end.
+  Real play (rule C98): the camera moved in a level for 14.3 of the 20 minutes, sound heard 1056 s. The nine pictures (one every two
+  minutes) show Crash alive, mostly in or near the entrance chamber: random moves do not get far. Deaths are not counted: the lives value
+  (times 256, at 0x800AD8D4 in Turtle Woods) is at another address in other levels.
 
 ## Stretched pictures (seen, 2026-12-29, Mac mini (M6))
 

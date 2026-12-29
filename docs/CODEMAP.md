@@ -122,6 +122,7 @@ By edition (the column DISC of the table above; 1 = `game.toml`). Empty = not kn
 | LEVEL | 0x8005f684 | `tools/run/search.py` |
 | LEVEL | 0x8005f684 | `tools/run/soak.py` |
 | LEVEL | 0x8005f684 | `tools/run/stills.py` |
+| CAMERA | 0x80060a8c | `tools/run/soak.py` |
 | POS | 0x80060a8c | `tools/run/search.py` |
 
 ## Addresses of the game, where they are used
@@ -148,7 +149,8 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
 - `tools/run/search.py`
   - 20: LEVEL = 0x8005F684; POS = 0x80060A8C # the camera's place (x, height, z): it stays on its rail while Crash moves
 - `tools/run/soak.py`
-  - 12: LEVEL = 0x8005F684; ASK = LEVEL + 4; WARP = 0x02
+  - 13: LEVEL = 0x8005F684; ASK = LEVEL + 4; WARP = 0x02
+  - 14: CAMERA = 0x80060A8C # European program
 - `tools/run/state.py`
   - 9: lid = lambda: int.from_bytes(bytes.fromhex(call('read_ram', addr='0x8005F684', len=4)['hex']), 'little')
 - `tools/run/stills.py`
@@ -166,3 +168,4 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 95: hand-written inputs, see its header): the game then showed the Cortex hologram of the warp room. 0x80060A8C is the camera's place, not
   - 141: The two pieces that ran interpreted there (0x800D4B6C, 0x800EDCD0, "1 unsupported") are pieces of the level scripts' code. Seen on the
   - 142: macOS captures of the same kind (0x80146654, 0x8016CA54): a `jalr s5, ra` is followed by script bytecode and the compiler reads that data
+  - 180: (times 256, at 0x800AD8D4 in Turtle Woods) is at another address in other levels.

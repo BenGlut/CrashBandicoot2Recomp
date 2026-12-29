@@ -2,7 +2,8 @@
 """soak.py <minutes>: a long run at normal speed as a player goes. From the title: Load Game (the card's save), the warp room, then two minutes of
 random moves in each level of a list, every one asked from the warp room. Every 30 s: VBlanks a second (the European disc: 50), sound gaps, audible
 sound, unknown code, interpreter instructions, memory, share of textured draws in HD. Fails on a stop, a slow half minute, a new sound gap, silence or
-unknown code. CARD names the memory card. Start it on a running game (tools/run/kit.sh soak, or tools/run/run.sh build-release tools/run/soak.py 30)."""
+unknown code. It counts the time of real play (rule C98): a slice of 5 s counts when a level is on screen and the camera moved. Deaths are not
+counted: the lives counter is not at a fixed address. A picture of the video memory is kept every two minutes. CARD names the memory card. Start it on a running game (tools/run/kit.sh soak, or tools/run/run.sh build-release tools/run/soak.py 30)."""
 import os, random, runpy, subprocess, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
@@ -10,9 +11,11 @@ from dbg import call, frames, picture
 if len(sys.argv) < 2: sys.exit(__doc__)
 MINUTES = float(sys.argv[1]); random.seed(1997)
 LEVEL = 0x8005F684; ASK = LEVEL + 4; WARP = 0x02
+CAMERA = 0x80060A8C                                      # European program
 ROUND = [0x1E, 0x0F, 0x17, 0x1B, 0x23, 0x0E, 0x13, 0x19, 0x0A, 0x06, 0x0C, 0x1D, 0x27, 0x29, 0x11]
 B = dict(up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000, square=0x8000, circle=0x2000)
 def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL), len=4)['hex']), 'little')
+def camera(): return call('read_ram', addr=hex(CAMERA), len=12)['hex']
 def press(names, n, after=0):
     call('set_input', port=1, buttons=hex(0xFFFF ^ sum(B[x] for x in names.split('+')))); frames(n); call('clear_input'); frames(after)
 def ask(want, seconds=40):
@@ -35,19 +38,26 @@ def hd():
 pid = subprocess.check_output(['lsof', '-t', f'-iTCP:{os.environ.get("PSX_PORT") or 4474}', '-sTCP:LISTEN'], text=True).split()[0]
 def memory():
     return int(subprocess.check_output(['ps', '-o', 'rss=', '-p', pid], text=True).strip()) // 1024
+played = 0.0; was = camera(); slice0 = time.time()
 t0 = last = time.time(); f1 = call('frame')['frame']; s0 = s1 = sound(); h1 = hd(); bad = []; turn = -1; slowest = 99; seen = []; skipped = []
 while time.time() - t0 < MINUTES * 60:
     want = int((time.time() - t0) / 120)
     if want != turn:
+        if turn >= 0: call('screenshot_file', path=os.path.join(W, 'logs', 'route', 'soak-%02d.png' % turn))
         turn = want; level = present[turn % len(present)]
         if lid() != WARP and not ask(WARP): bad.append('the warp room did not come back at %.0f s' % (time.time() - t0)); break
         frames(300)
         if ask(level): seen.append(level); frames(200)
         else: skipped.append(level)
+        was = camera(); slice0 = time.time()
     steer = random.choice(['up', 'up', 'up', 'left', 'right', 'down', None])
     if steer: press(steer, random.randint(10, 40))
     press(random.choice(['cross', 'square', 'circle', 'cross']), random.randint(6, 16), random.randint(4, 30))
     now = time.time()
+    if now - slice0 >= 5:
+        here, cam = lid(), camera()
+        if here not in (WARP, 0x1C, 0x3C) and cam != was: played += now - slice0
+        was, slice0 = cam, now
     if now - last < 30: continue
     f, s, d, h = call('frame')['frame'], sound(), call('dispatch_stats'), hd(); v = (f - f1) / (now - last); slowest = min(slowest, v); q = h[0] - h1[0]
     print('SOAK %s %5.0f s level %02X %5.2f a second underruns %d audible %.1f s unknown %s interpreted %s hd %s %d MB' % (
@@ -60,6 +70,7 @@ while time.time() - t0 < MINUTES * 60:
     last, f1, s1, h1 = now, f, s, h
 d = time.time() - t0; s = sound(); picture(os.path.join(W, 'logs', 'route', 'soak-end.png')); frames(10)
 print('SOAK %.1f minutes, slowest half minute %.2f VBlanks a second, sound gaps %d, host read %.0f s of sound, %d MB at the end' % (d / 60, slowest, s[0] - s0[0], s[2] - s0[2], memory()))
+print('SOAK played %.1f of %.1f minutes (camera moving in a level), deaths not counted, sound heard %.0f s' % (played / 60, d / 60, (s[1] - s0[1]) / 44100))
 print('SOAK levels', ' '.join('%02X' % x for x in seen), ' not reached:', ' '.join('%02X' % x for x in skipped) or 'none')
 if s[2] - s0[2] < 0.95 * d: bad.append('the sound device did not read the sound: the gap count says nothing')
 if bad: sys.exit('FAILED: ' + '; '.join(bad[:10]))
