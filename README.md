@@ -57,7 +57,7 @@ Captured from this port, at four times the console's resolution with HD textures
 | **Memory card** | Saved, quit, loaded the saved game, on the European and on the American disc |
 | **Sound** | Music, effects and voices are played by the console's sound chip, from the files of your disc. The title music was measured against its notes (0.2 dB apart); not listened to by a person |
 | **macOS** | Built and played by script on Apple Silicon |
-| **Windows** | Kit built and checked automatically, not played |
+| **Windows** | Built from the kit on a Windows 11 PC (Core i5-6500, Intel HD Graphics 530): the title, the warp room and the start of Turtle Woods played by a script. Speed and sound were not measured there |
 | **Linux** | Installed from the kit on a fresh Ubuntu 24.04 (x86-64); the game starts and reaches the first level. Speed, sound and a graphics card were not tested there |
 | **BIOS** | None to find: the free OpenBIOS comes with the kit |
 | **Languages** | The title menu has a language choice (European disc). English is what was played; French, German, Spanish and Italian were run by script into the intro level |
