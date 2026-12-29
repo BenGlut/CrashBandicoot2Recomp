@@ -133,6 +133,10 @@ Dithering (rule C92, 2026-12-29, `name.py title warp 1E 1B 0A`, HD on, engine c0
 console's) shows as a four pixel checkerboard at 4x, on dark walls, water and fog most; fine keeps the console's 15 bits a colour (25 green
 levels in a patch of water, 24 with on) with a smaller pattern; off keeps the full colour (146 levels in the same patch), no band seen.
 
+Blinking (2026-12-29, `tools/run/blink.py` on that film, Turtle Woods only): 742 different pictures (the game draws one for two screen
+pictures), dots that change and come straight back 1.31 % in hd/ and 1.23 % in original/, the worst picture 491 dots more in hd/ (0.28 %
+of it). The six worst looked at: no picture of the game blinks; the difference is the sharper ground and grass while the camera moves.
+
 0.1.0 is public with three kits. The Linux kit installed and played to Turtle Woods on a fresh Ubuntu 24.04 (software rendering, 15 minutes).
 The two pieces that ran interpreted there (0x800D4B6C, 0x800EDCD0, "1 unsupported") are pieces of the level scripts' code. Seen on the
 macOS captures of the same kind (0x80146654, 0x8016CA54): a `jalr s5, ra` is followed by script bytecode and the compiler reads that data

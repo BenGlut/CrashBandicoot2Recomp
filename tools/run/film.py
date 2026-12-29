@@ -143,7 +143,7 @@ for side in ('hd', 'original'):
 os.remove(f'{OUT}/one.wav'); shutil.rmtree(f'{OUT}/frames')                # scratch: the sound's cursor, the tries
 open(f'{OUT}/inputs.txt', 'w').write(''.join(f'{n} {k}\n' for k, n in runs))
 open(f'{OUT}/take.txt', 'w').write(f'''Crash Bandicoot 2 (Europe), measure program of this project (with the sound dump), engine {engine()}: level {SCENE:02X}
-pictures: hd/f0000.jpg to f{NEED - 1:04d}.jpg and original/f0000.jpg to f{NEED - 1:04d}.jpg, {NEED} a side, every guest picture (50 a second), 1440x1080, internal resolution {os.environ.get('IR', 'native')}
+pictures: hd/f0000.jpg to f{NEED - 1:04d}.jpg and original/f0000.jpg to f{NEED - 1:04d}.jpg, {NEED} a side, every screen picture (50 a second, the game draws a new one for two of them), 1440x1080, internal resolution {os.environ.get('IR', 'native')}
 hd/: HD Textures, their filter (mode {used}), dithering off. original/: the disc's textures, unfiltered, the console's own dithering
 the same play: the same buttons from one save state (made in the warp room, the level loaded after it); the camera differs by at most {max(apart)} units, on {sum(1 for d in apart if d)} of {len(apart)} pictures
 HD share of the textured draws: {hd[1]} of {hd[0]} in hd/, {hd2[1]} of {hd2[0]} in original/
