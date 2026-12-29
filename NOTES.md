@@ -125,6 +125,10 @@ room, so it was not reproduced.
 HD picture, the film with 774181 of 774479; both tools now fail under 98 %. The floor stays a small tile of the game stretched wide.
 Film (`tools/run/film.py`, `hero/main`, never in git): Turtle Woods, 1500 pictures, 30.16 s of sound, 4x, HD textures, 0 unknown dispatches.
 The game makes 49.75 pictures a second (progressive PAL): encode at 199/4. The first move lists fell into the hole about 20 s in.
+Film beside the original (2026-12-29, `hero/take-0.2.0/{hd,original}`, engine c0a9650d, the 0.3.0 one): HD and dithering off beside the
+disc's textures with the console's dithering, 1500 pictures a side, camera apart 0 on all of them, HD pictures on 761135 of 761425 draws, 0
+unknown dispatches. Both plays load one save state made in the warp room: two plays entered anew differed on 1448 of 1500 pictures, and on the
+0.2.0 engine a state load left HD on 83991 of 761450 draws.
 0.1.0 is public with three kits. The Linux kit installed and played to Turtle Woods on a fresh Ubuntu 24.04 (software rendering, 15 minutes).
 The two pieces that ran interpreted there (0x800D4B6C, 0x800EDCD0, "1 unsupported") are pieces of the level scripts' code. Seen on the
 macOS captures of the same kind (0x80146654, 0x8016CA54): a `jalr s5, ra` is followed by script bytecode and the compiler reads that data
