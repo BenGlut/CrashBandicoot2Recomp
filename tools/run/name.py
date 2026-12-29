@@ -3,7 +3,7 @@
 in hex; the card's save is loaded (route.py load), a level is asked from the warp room. Needs a diagnostic build with HD textures on:
   IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-measure tools/run/name.py title warp 1E 07
 For each scene and moment, in logs/name: <scene>-<moment>.png (the screen as the game is set), the same with each texture filter (-nearest,
--bilinear, -xbr; the engine's "stable" does nothing without its geometry correction) and without dithering (-nodither), and a .json of the textured shapes the game drew: screen area, stretch (native screen pixels for one texel of the
+-bilinear, -xbr; the engine's "stable" does nothing without its geometry correction) and with dithering off and fine (-nodither), and a .json of the textured shapes the game drew: screen area, stretch (native screen pixels for one texel of the
 game's picture, the largest and the smallest direction) and the picture's name on the disc. A name of null is a picture the disc reader does
 not know: made while the game runs, or described in a way it does not read."""
 import json, os, re, runpy, struct, sys, time, zlib
@@ -138,6 +138,7 @@ def look(tag):
     for mode, word in ((0, 'nearest'), (1, 'bilinear'), (3, 'xbr')):
         ok(call('texture_filter', mode=mode)); step(6); shot(f'{tag}-{word}')
     was = ok(call('dithering'))['mode']; ok(call('texture_filter', mode=used)); ok(call('dithering', mode=0)); step(6); shot(f'{tag}-nodither')
+    ok(call('dithering', mode=2)); step(6); shot(f'{tag}-finedither')       # 0 off, 1 the console's (on), 2 fine
     ok(call('dithering', mode=was)); step(2); ok(call('continue'))
 
 call('turbo', enabled=1); limit = time.time() + 300
