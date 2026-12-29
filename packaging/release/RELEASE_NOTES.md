@@ -2,7 +2,8 @@ Crash Bandicoot 2 Recompiled 0.3.0: a clean picture without dithering. For the E
 (SCUS-94154).
 
 **New:** the console's dithering is off by default: at four times the resolution it showed as a checkerboard on dark walls, water and
-fog. A save state loaded with HD Textures on now keeps them. The dithering setting stays yours.
+fog. A save state made with 0.3.0 keeps HD Textures when it is loaded; one from an older version shows them again
+from the next level. The dithering setting stays yours.
 
 **Install:** unpack your system's kit, start the program of your disc (`Crash_Bandicoot_2` or `Crash_Bandicoot_2_USA`), choose your own
 `.cue`, then "Generate & rebuild". No game data included; no PlayStation BIOS needed (OpenBIOS is bundled). From an older version:
@@ -11,7 +12,8 @@ unpack the new kit over your old folder, start the program and "Generate & rebui
 **What it has:** the game as native code, saves on the memory card, the five languages of the European disc, HD Textures from your disc
 (off by default).
 
-**Tested on macOS (Apple Silicon) by scripts, not by a person.** Linux: 0.1.0 was installed on a fresh Ubuntu 24.04 and played into the
+**Tested on macOS (Apple Silicon) by scripts, not by a person.** 20 minutes of random moves in 10 levels, mostly near their entrances: full speed, no
+sound gap. Linux: 0.1.0 was installed on a fresh Ubuntu 24.04 and played into the
 first level. Windows: 0.1.0 was played by a script on a Windows 11 PC up to the start of the first level. On Linux and Windows this
 version was built and checked automatically, not played.
 
