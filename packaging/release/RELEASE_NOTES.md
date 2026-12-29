@@ -1,11 +1,12 @@
-Crash Bandicoot 2 Recompiled 0.2.0: smoother HD Textures. For the European disc (SCES-00967) and the American one (SCUS-94154).
+Crash Bandicoot 2 Recompiled 0.3.0: a clean picture without dithering. For the European disc (SCES-00967) and the American one
+(SCUS-94154).
 
-**New:** with HD Textures on, the small pictures that the game stretches a lot no longer show steps: the hazard stripes on the floor of
-the fight against Cortex, rocks and plants close to the camera. Your Texture filtering setting wins. Without HD Textures nothing changes.
+**New:** the console's dithering is off by default: at four times the resolution it showed as a checkerboard on dark walls, water and
+fog. A save state loaded with HD Textures on now keeps them. The dithering setting stays yours.
 
 **Install:** unpack your system's kit, start the program of your disc (`Crash_Bandicoot_2` or `Crash_Bandicoot_2_USA`), choose your own
-`.cue`, then "Generate & rebuild". No game data included; no PlayStation BIOS needed (OpenBIOS is bundled). From 0.1.0: unpack the
-new kit over your old folder, start the program and "Generate & rebuild" when asked: your memory card and settings stay (tried on macOS).
+`.cue`, then "Generate & rebuild". No game data included; no PlayStation BIOS needed (OpenBIOS is bundled). From an older version:
+unpack the new kit over your old folder, start the program and "Generate & rebuild" when asked: your memory card and settings stay.
 
 **What it has:** the game as native code, saves on the memory card, the five languages of the European disc, HD Textures from your disc
 (off by default).

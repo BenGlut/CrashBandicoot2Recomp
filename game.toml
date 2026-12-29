@@ -47,6 +47,10 @@ overlay_cache = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The console's dithering is drawn on its own 240-line grid: at 4x each dot is four pixels wide and shows as a checkerboard. Off: the
+# picture keeps eight bits a colour, so no band appears (seen on the title, the warp room, levels 1E, 1B and 0A). The player can turn it back
+# on in the launcher or in the game.
+dithering = "off"
 
 [controller]
 default_mode = "digital"

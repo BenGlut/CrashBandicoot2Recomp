@@ -88,8 +88,8 @@ edges are smooth instead of stepped. To see the dots as they are, set Texture fi
 
 <p align="center"><sub>The floor of the fight against Cortex, both with HD textures: dot by dot (above), filtered as in 0.2.0 (below).</sub></p>
 
-**After loading a save state** the game is drawn without the HD pictures until it loads its textures again (a new level brings most
-of them back, a restart all of them). A memory card save is not concerned.
+**Save states** keep the HD pictures from 0.3.0 on. A state made by an older version is drawn without them until the game loads its
+textures again (a new level brings most of them back). A memory card save is not concerned.
 
 ## Play in four steps
 

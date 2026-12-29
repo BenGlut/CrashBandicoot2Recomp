@@ -2,6 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 (2026-12-29)
+
+- The console's dithering is off by default: at four times the resolution it showed as a checkerboard, most on dark walls, water and fog.
+  You can turn it back on in the launcher or in the game.
+- A save state made and loaded with HD Textures on keeps them: before, the game was drawn without them until it loaded its textures again.
+- The engine shared by the family's games (kit-common-next-4).
+
 ## 0.2.0 (2026-12-29)
 
 - HD Textures: where the game stretches a small picture, the edges are now smooth instead of stepped (the hazard stripes on the floor of the
