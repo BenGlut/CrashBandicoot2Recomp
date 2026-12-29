@@ -11,7 +11,8 @@ the fight against Cortex, rocks and plants close to the camera. Your Texture fil
 (off by default).
 
 **Tested on macOS (Apple Silicon) by scripts, not by a person.** Linux: 0.1.0 was installed on a fresh Ubuntu 24.04 and played into the
-first level; this version was built and checked automatically. Windows: built and checked automatically, not played.
+first level. Windows: 0.1.0 was played by a script on a Windows 11 PC up to the start of the first level. On Linux and Windows this
+version was built and checked automatically, not played.
 
 **Not tested:** the intro level and Turtle Woods were finished by scripts with save states; the other levels and the bosses were not
 played to their end. A real controller and the sound heard by a person: not tried.
