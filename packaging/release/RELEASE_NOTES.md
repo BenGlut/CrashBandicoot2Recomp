@@ -4,8 +4,8 @@ Crash Bandicoot 2 Recompiled 0.2.0: smoother HD Textures. For the European disc 
 the fight against Cortex, rocks and plants close to the camera. Your Texture filtering setting wins. Without HD Textures nothing changes.
 
 **Install:** unpack your system's kit, start the program of your disc (`Crash_Bandicoot_2` or `Crash_Bandicoot_2_USA`), choose your own
-`.cue`, then "Generate & rebuild". No game data included; no PlayStation BIOS needed (OpenBIOS is bundled). From 0.1.0: copy your
-`saves` folder into the new one.
+`.cue`, then "Generate & rebuild". No game data included; no PlayStation BIOS needed (OpenBIOS is bundled). From 0.1.0: unpack the
+new kit over your old folder, start the program and "Generate & rebuild" when asked: your memory card and settings stay (tried on macOS).
 
 **What it has:** the game as native code, saves on the memory card, the five languages of the European disc, HD Textures from your disc
 (off by default).

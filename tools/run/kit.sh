@@ -4,6 +4,8 @@
 #                                       (the launcher makes the pack), load the save, Turtle Woods. No file of the kit is copied by hand.
 # kit.sh again <built kit folder>       only the second half of 'first': HD Textures on, open again, PLAY, load, Turtle Woods.
 # kit.sh soak <built kit folder> <min>  open it, PLAY, load that save and play at normal speed on the real sound device, the volume at 0.
+# kit.sh update <old.zip> <new.zip> <new folder> <new version>: the old kit as 'first' sets it up, a save state, then the new zip unpacked
+#                                       over it: the launcher asks to rebuild; the card, the settings, HD and the save state are looked at again.
 # The disc is given with --disc at the first opening: the system's file window cannot be scripted. Windows hidden (SHOW=1: shown). The setup's
 # clicks and the way they are sent are those of the Spyro project's kit.sh. The launcher's waits are pictures of its own window, which runs
 # uncapped here: they are very long, or the script would end, and the launcher close, while the HD pack is being made. Pictures and logs in logs/kit. The debug port is the project's, 4474.
@@ -81,5 +83,47 @@ PY
   open_kit soak 300 "$(play soak)"
   CARD="$C" TAIL=80 route soak tools/run/soak.py "$MIN"; stop
   echo "underrun lines in the game log: $(grep -ci 'underrun BEGIN' "$L/soak.log")"; echo "KIT SOAK OK" ;;
-*) sed -n 2,11p "$0"; exit 2 ;;
+update)
+  O="$2"; Z="$3"; K="$4"; V="$5"
+  "$0" first "$O" "$K" || exit 1
+  saved || exit 1
+  "$PY" - "$K/build-release/settings.toml" <<'PY'
+import os, re, sys
+p = sys.argv[1]; s = open(p).read() if os.path.exists(p) else ''
+if re.search(r'(?m)^volume\s*=', s): s = re.sub(r'(?m)^volume\s*=.*$', 'volume = 0', s)
+elif '[audio]' in s: s = s.replace('[audio]', '[audio]\nvolume = 0')
+else: s += '\n[audio]\nvolume = 0\n'
+open(p, 'w').write(s)
+PY
+  open_kit before 600 "$(play before)"
+  CARD="$C" route before tools/run/route.py load; route state-save tools/run/state.py save; stop; sleep 3
+  keep() { for f in "$C" "$K/build-release/settings.toml" "$K/build-release/mods/state.toml"; do echo "$(shasum "$f" | cut -c1-12) ${f#$K/}"; done; }
+  echo "BEFORE the update: version $(cat "$K/build-release/psx_game_version.txt"), new filter in the program: $(grep -c '++empty' "$K/build-release/Crash_Bandicoot_2")"; keep > "$L/keep-before.txt"; cat "$L/keep-before.txt"
+  find "$K" -name '*.state' -o -name '*state*.bin' -o -name '*.sstate' | sed "s|$K/|state file: |" | head -3
+  cp "$C" "$L/card-before.mcd"
+  frames_changed() { "$PY" -c 'import sys
+a, b = (open(f, "rb").read() for f in sys.argv[2:])
+d = sorted({i // 128 for i in range(len(a)) if a[i] != b[i]})
+print("card", sys.argv[1], "- frames changed:", len(d), d[:40], "(1-15 directory, 63 write test, from 64 the saves)")' "$@"; }
+  unzip -o -q "$Z" -d "$K" && own_port || exit 1
+  frames_changed "by unpacking the new kit" "$L/card-before.mcd" "$C"
+  SILENT=1 open_kit update 1800 "$(setup_script update)"               # no --disc: the choice must have been kept
+  grep -h 'codegen_setup:' "$L/update.log" | head -3
+  NOW="$(cat "$K/build-release/psx_game_version.txt")"
+  echo "AFTER the update: version $NOW, new filter in the program: $(grep -c '++empty' "$K/build-release/Crash_Bandicoot_2")"
+  [ "$NOW" = "$V" ] || { echo "FAILED: the program is not version $V"; exit 1; }
+  frames_changed "by the rebuild and the first start" "$L/card-before.mcd" "$C"
+  [ "${UPDATE_STOP:-}" = card ] && { stop; exit 0; }
+  echo "kept:"; keep | diff "$L/keep-before.txt" - && echo "  card, settings and mod choice unchanged"
+  route state-load tools/run/state.py load
+  "$PY" -c 'import sys; sys.path.insert(0, "tools/run"); from dbg import call; h = call("hd_textures"); print("HD:", h.get("active"), h.get("replacement_count"), "pictures, drawn", h.get("applied_draws"), "of", h.get("draw_queries"))'
+  stop; sleep 3
+  SILENT=1 open_kit after 1500 "$(play after)"                  # the card, after the update, the mod choice as it was left
+  CARD="$C" route load tools/run/route.py load
+  "$PY" -c 'import sys; sys.path.insert(0, "tools/run"); from dbg import call; h = call("hd_textures"); print("HD after the update:", {k: v for k, v in h.items() if isinstance(v, (bool, int))}); sys.exit(0 if h.get("applied_draws") else "FAILED: the HD pack replaced nothing")' || exit 1
+  stop; sleep 3
+  "$0" soak "$K" 5 || exit 1
+  saved && echo "the card still holds the save" || { echo "FAILED: the save is gone"; exit 1; }
+  echo "KIT UPDATE OK" ;;
+*) sed -n 2,13p "$0"; exit 2 ;;
 esac

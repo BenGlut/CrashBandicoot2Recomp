@@ -143,6 +143,16 @@ macOS kit of 95fbc86 (`shared/mac_kit.sh`, pool), measured set up from its zip o
 `kit.sh` now only talks to, and only stops, a game started from the kit's own folder: once another program held port 4474 and the script
 read its memory.
 
+## Kit 0.2.0 over the public 0.1.0 (2026-12-29)
+
+`kit.sh update` on SKYNET: the public macOS zip of 0.1.0 (sha256 5e89aa78...) set up, HD on, a save on the card and a save state, then
+the kit of 45c480a (sha256 f6b64dc2...) unpacked over the folder:
+- the launcher asks for Generate & rebuild, the program is 0.2.0, settings and mod choice unchanged;
+- the card: unpacking changes nothing; after the first start only frame 63 (the write-test frame) differs, directory and saves identical;
+- the old save state loads (tried once), HD Textures on with 12524 pictures, the save loads from the card into Turtle Woods;
+- five minutes: 5 sound gaps in the run taken beside other jobs, then 0 gaps and 49.73 VBlanks a second in the same five minutes taken
+  alone (`pool.py measure`).
+
 ## Stretched pictures (seen, 2026-12-29, Mac mini (M6))
 
 `tools/run/name.py` names every picture on screen from the game's drawing list and says how far each is stretched. Eight views (title, warp
