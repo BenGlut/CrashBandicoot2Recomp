@@ -165,6 +165,18 @@ the kit of 45c480a (sha256 f6b64dc2...) unpacked over the folder:
 - five minutes: 5 sound gaps in the run taken beside other jobs, then 0 gaps and 49.73 VBlanks a second in the same five minutes taken
   alone (`pool.py measure`).
 
+## Kit 0.3.0 (2026-12-29)
+
+macOS kit of 2ae0401 (`shared/mac_kit.sh`, pool), Mac mini (M6):
+- set-up by clicks, save, second start with HD Textures, load, Turtle Woods: passed. A first run missed the save: the script's walk is timed
+  by the host and stopped beside the LOAD/SAVE screen; `route.py` now looks at the camera and steps closer;
+- HD counts (`docs/hd-coverage.json`): 99.95 % over 77 scenes, 35 level ids;
+- a save state with HD Textures on: 72811 of 72811 draws in HD after loading it, in the same run and after a restart (`hdstate.py`);
+- over the public 0.2.0 (`kit.sh update`): rebuild asked, card and settings kept, an old save state loads without its HD pictures until the
+  next level (13 % of the draws), five minutes 49.73 VBlanks a second, 0 sound gaps;
+- 20 minutes, 10 levels (`kit.sh soak`, alone): 49.72 in the slowest half minute, 0 sound gaps, 0 unknown dispatches, 1041 MB at the end.
+  The share of real play (rule C98) was not counted by that run.
+
 ## Stretched pictures (seen, 2026-12-29, Mac mini (M6))
 
 `tools/run/name.py` names every picture on screen from the game's drawing list and says how far each is stretched. Eight views (title, warp
